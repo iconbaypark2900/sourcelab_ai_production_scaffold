@@ -1,0 +1,54 @@
+name: Dependency audit
+
+# Weekly check of the dependencies against public advisory databases. A known
+# vulnerability fails the job: that is the signal.
+
+on:
+  schedule:
+    # Mondays, 04:00 UTC.
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+  pull_request:
+    # Only when the dependency surface itself changes.
+    paths:
+      - "sourcelab_ai_production/pyproject.toml"
+      - "sourcelab_ai_production/apps/web/package-lock.json"
+      - ".github/workflows/deps-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: pip-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the project and pip-audit
+        working-directory: sourcelab_ai_production
+        run: pip install -e ".[dev,api,ui,ingest,postgres,qdrant]" pip-audit
+      - name: Audit what was installed
+        # Every --ignore-vuln is a recorded decision: the reason, and when to
+        # remove it.
+        #   GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940), Pillow 13.0.0: ImageMath divide
+        #   and modulo crash on a crafted TIFF. Pillow arrives through streamlit; this
+        #   project never calls ImageMath. No fixed release existed on 26 December
+        #   2026. Remove this line when one does.
+        run: |
+          pip-audit --skip-editable --progress-spinner off --desc on \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9
+
+  javascript:
+    name: npm audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Audit the lock file, development tools included
+        working-directory: sourcelab_ai_production/apps/web
+        run: npm audit --package-lock-only
