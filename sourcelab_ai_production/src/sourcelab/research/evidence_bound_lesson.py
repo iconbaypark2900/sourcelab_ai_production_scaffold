@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from sourcelab.generation.schemas import GeneratedLessonPackage
 from sourcelab.library.io import utc_now
 from sourcelab.research.schemas import (
     EvidenceBoundLessonPlan,
@@ -10,7 +11,6 @@ from sourcelab.research.schemas import (
     ResearchPlan,
     RetrievalStrategy,
 )
-from sourcelab.generation.schemas import GeneratedLessonPackage
 
 
 def _strength_for_hits(hit_count: int, has_pack: bool) -> EvidenceStrength:

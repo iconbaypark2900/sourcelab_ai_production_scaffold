@@ -10,12 +10,10 @@ Instruction:
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
 
 from sourcelab.core.models import SearchResult
 from sourcelab.generation.schemas import GeneratedAnswerKey, GeneratedLessonPackage
 from sourcelab.learning.schemas import SourceGroundingReview
-
 
 WORD_RE = re.compile(r"[a-zA-Z0-9_\-]+")
 

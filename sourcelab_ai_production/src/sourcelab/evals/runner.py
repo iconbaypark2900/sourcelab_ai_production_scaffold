@@ -16,7 +16,6 @@ from pathlib import Path
 
 from sourcelab.evals.schemas import GoldenEvalReport, GoldenEvalSummary
 
-
 STARTER_PACK_HIGH_RISK_CLAIM_PATTERNS: list[str] = [
     "requires no validation",
     "always production safe without evidence",
@@ -170,11 +169,6 @@ def run_golden_evals(
     Returns:
         Dict with results for each eval type.
     """
-    from sourcelab.evals.retrieval_gold import run_retrieval_gold_eval
-    from sourcelab.evals.claim_gold import run_claim_gold_eval
-    from sourcelab.evals.answer_gold import run_answer_gold_eval
-    from sourcelab.evals.lesson_gold import run_lesson_gold_eval
-
     # Create evals output directory
     evals_dir = project_root / "artifacts" / "evals" / pack_name
     evals_dir.mkdir(parents=True, exist_ok=True)
@@ -369,7 +363,7 @@ def read_eval_history(
 
     entries: list[tuple[str, dict]] = []
     for path in history_dir.iterdir():
-        if not path.is_file() or not path.suffix == ".json":
+        if not path.is_file() or path.suffix != ".json":
             continue
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -449,8 +443,8 @@ def _summary_to_dict(summary: GoldenEvalSummary) -> dict:
 
 def _run_retrieval_eval(project_root: Path, pack_name: str) -> GoldenEvalReport:
     """Run retrieval eval with actual search."""
-    from sourcelab.evals.retrieval_gold import run_retrieval_gold_eval
     from sourcelab.evals.pack_scope import build_pack_search
+    from sourcelab.evals.retrieval_gold import run_retrieval_gold_eval
 
     search_fn, candidate_source_ids = build_pack_search(project_root, pack_name)
     search_fn.candidate_source_ids = candidate_source_ids
@@ -459,26 +453,17 @@ def _run_retrieval_eval(project_root: Path, pack_name: str) -> GoldenEvalReport:
 
 
 def _run_claim_eval(project_root: Path, pack_name: str) -> GoldenEvalReport:
-    """Run claim eval with actual verification."""
-    from sourcelab.evals.claim_gold import run_claim_gold_eval
-    from sourcelab.verification.claim_verifier import ClaimVerifier
+    """Run the claim eval against a list of known high-risk phrases.
 
-    verifier = ClaimVerifier()
+    This does NOT call `ClaimVerifier` and does not read a source. A claim that
+    holds a listed phrase is "unsupported" and every other claim "uncertain",
+    which the eval accepts for a supported claim. A pass here says the phrase
+    list works; it says nothing about grounding. What the real verifier does on
+    the same claims is measured in tests/unit/test_claim_verifier_gold.py.
+    """
+    from sourcelab.evals.claim_gold import run_claim_gold_eval
 
     def verify_fn(claim_text: str):
-        # Simple verification for eval purposes
-        # In production, this would use the full verification pipeline
-        from sourcelab.core.models import ClaimRecord
-
-        # Create a simple claim record for evaluation
-        record = ClaimRecord(
-            claim=claim_text,
-            support_status="uncertain",
-            severity="medium",
-        )
-
-        # Use verifier to determine status
-        # For eval, we'll use a simplified check
         high_risk_patterns = PACK_HIGH_RISK_PATTERNS.get(
             pack_name,
             STARTER_PACK_HIGH_RISK_CLAIM_PATTERNS,
@@ -534,8 +519,8 @@ def _run_answer_eval(project_root: Path, pack_name: str) -> GoldenEvalReport:
 
 def _run_lesson_eval(project_root: Path, pack_name: str) -> GoldenEvalReport:
     """Run lesson eval with actual generation."""
-    from sourcelab.evals.lesson_gold import run_lesson_gold_eval
     from sourcelab.core.pipeline import run_lesson_create
+    from sourcelab.evals.lesson_gold import run_lesson_gold_eval
 
     def generate_fn(topic: str, difficulty: int, task_format: str):
         try:

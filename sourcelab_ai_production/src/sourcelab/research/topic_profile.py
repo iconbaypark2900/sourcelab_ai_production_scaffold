@@ -5,15 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 
 from sourcelab.library.io import load_model, save_model, utc_now
-from sourcelab.research.slugs import topic_slug
 from sourcelab.research.schemas import (
-    GenericnessReport,
     GapClosureOrchestrationReport,
     GapClosureVerdict,
+    GenericnessReport,
     SourceCoverageReport,
     TopicProfile,
     TopicProfileUpdate,
 )
+from sourcelab.research.slugs import topic_slug
 
 
 def topic_profiles_root(project_root: Path) -> Path:
@@ -84,7 +84,7 @@ def apply_topic_profile_update(project_root: Path, update: TopicProfileUpdate) -
     genericness_history.append(update.genericness_verdict)
     genericness_history = genericness_history[-12:]
 
-    gap_counts: dict[str, int] = {gap: 1 for gap in update.new_gaps}
+    gap_counts: dict[str, int] = dict.fromkeys(update.new_gaps, 1)
     for gap in profile.frequent_gaps:
         gap_counts[gap] = gap_counts.get(gap, 0)
     frequent_gaps = [gap for gap, _ in sorted(gap_counts.items(), key=lambda item: item[1], reverse=True)[:8]]

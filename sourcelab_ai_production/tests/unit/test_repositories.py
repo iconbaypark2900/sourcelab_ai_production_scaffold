@@ -23,7 +23,6 @@ from sourcelab.storage.repositories import (
     _postgres_available,
 )
 
-
 # ---------------------------------------------------------------------------
 # SourceRepository — filesystem backend
 # ---------------------------------------------------------------------------
@@ -172,15 +171,55 @@ class TestBackendSelection:
 
 class TestApiIngestService:
     def test_ingest_source_file_not_found(self, tmp_path: Path):
+        from sourcelab.api.errors import APIError
         from sourcelab.api.services import ingest_source
 
         with patch("sourcelab.api.services.get_config") as mock_config:
             mock_config.return_value.project_root = tmp_path
-            with pytest.raises(Exception):
-                ingest_source(
-                    source_id="test_src",
-                    path="/nonexistent/file.md",
-                )
+            with pytest.raises(APIError) as error:
+                ingest_source(source_id="test_src", path="missing.md")
+        assert error.value.status_code == 404
+
+    def test_ingest_source_refuses_a_file_outside_the_project(self, tmp_path: Path):
+        from sourcelab.api.errors import APIError
+        from sourcelab.api.services import ingest_source
+
+        outside = tmp_path / "private.md"
+        outside.write_text("# not part of the project", encoding="utf-8")
+        project = tmp_path / "project"
+        (project / "data").mkdir(parents=True)
+        with patch("sourcelab.api.services.get_config") as mock_config:
+            mock_config.return_value.project_root = project
+            for path in (str(outside), "../private.md"):
+                with pytest.raises(APIError) as error:
+                    ingest_source(source_id="test_src", path=path)
+                assert error.value.status_code == 422
+
+    def test_ingest_route_reaches_the_service(self, tmp_path: Path):
+        """The route used to call itself, so every request ended in a 500."""
+        testclient = pytest.importorskip("fastapi.testclient")
+        from sourcelab.api.main import app
+
+        (tmp_path / "data").mkdir()
+        (tmp_path / "data" / "note.md").write_text("# A note\n\nText.", encoding="utf-8")
+        with patch("sourcelab.api.services.get_config") as mock_config:
+            mock_config.return_value.project_root = tmp_path
+            response = testclient.TestClient(app).post(
+                "/sources/ingest", json={"source_id": "note", "path": "data/note.md"}
+            )
+        assert response.status_code == 200, response.text
+        assert response.json()["source_id"] == "note"
+
+    def test_thresholds_survive_a_damaged_summary(self, tmp_path: Path):
+        """The handler named `json`, which was not imported, and raised NameError."""
+        from sourcelab.api.services import evals_thresholds_api
+
+        summary = tmp_path / "artifacts" / "evals" / "pqc_v1" / "golden_eval_summary.json"
+        summary.parent.mkdir(parents=True)
+        summary.write_text("{not json", encoding="utf-8")
+        with patch("sourcelab.api.services.get_config") as mock_config:
+            mock_config.return_value.project_root = tmp_path
+            assert evals_thresholds_api("pqc_v1")["meets_thresholds"] is False
 
     def test_ingest_source_md_file(self, tmp_path: Path):
         from sourcelab.api.services import ingest_source

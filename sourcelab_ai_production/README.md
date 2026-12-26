@@ -12,6 +12,25 @@ SourceLab does **not** claim perfect correctness. The credible production claim 
 
 > SourceLab AI generates adaptive technical lessons from approved sources, verifies citation grounding, scores user answers with visible rubrics, and adapts the next task using a saved skill profile. It is designed to fail closed when sources are missing or important claims are unsupported.
 
+## Known limit: what "supported" means here
+
+The verifier marks a claim as supported when enough of its **words** appear in an
+approved source. It does not understand the sentence. A false claim about the right
+topic therefore passes:
+
+| Golden claims, 26 December 2026 | Marked "supported" |
+|---|---|
+| 70 claims the sources support | 70 |
+| 24 claims that are false or extreme | **22** |
+
+"Hallucinations never happen when using retrieval" is one of the 22. The golden claim
+eval does not show this, because it checks a list of known phrases and not the verifier.
+[`tests/unit/test_claim_verifier_gold.py`](tests/unit/test_claim_verifier_gold.py)
+runs the verifier itself and records the limit as an expected failure, so the day it is
+fixed the test will say so.
+
+Until then, read a citation as "this source is about the same thing", not as proof.
+
 ## What Local v1 can do
 
 | Capability | Command |

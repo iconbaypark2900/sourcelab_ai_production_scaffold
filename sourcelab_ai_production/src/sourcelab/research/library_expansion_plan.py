@@ -9,7 +9,6 @@ from sourcelab.library.io import load_model, utc_now
 from sourcelab.library.schemas import SourceExpansionSuggestions
 from sourcelab.research.schemas import CollectorQueryPlan, LibraryExpansionPlan, ResearchPlan
 
-
 COLLECTOR_COMMANDS: dict[str, str] = {
     "local_docs": 'sourcelab library collect-local --path . --domain user_project_library',
     "arxiv": 'sourcelab library collect-arxiv --query "{query}" --domain research --max-results 5',

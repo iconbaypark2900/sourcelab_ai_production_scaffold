@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-import json
-
 from sourcelab.generation.model_router import ModelRouter
 from sourcelab.models.backends import (
     DeterministicBackend,
     DiffusionGemmaBackend,
     get_backend,
 )
-from sourcelab.models.schemas import ModelRequest, ModelResponse, ModelRouterConfig
+from sourcelab.models.schemas import ModelRequest, ModelRouterConfig
 
 
 class TestDiffusionGemmaBackend:

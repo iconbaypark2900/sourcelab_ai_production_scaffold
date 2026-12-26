@@ -14,18 +14,18 @@ import math
 import numpy as np
 
 from sourcelab.core.models import SearchResult, SourceChunk
+from sourcelab.retrieval.chunking import TokenChunker
 from sourcelab.retrieval.compression import int8_dequantize, int8_quantize
 from sourcelab.retrieval.embedding_backends import (
-    HashEmbeddingBackend,
     BaseEmbeddingBackend,
+    HashEmbeddingBackend,
     get_embedding_backend,
 )
 from sourcelab.retrieval.vector_store import (
-    InMemoryVectorStore,
     BaseVectorStore,
+    InMemoryVectorStore,
     get_vector_store,
 )
-from sourcelab.retrieval.chunking import TokenChunker
 from sourcelab.sources.chunker import simple_chunk_source
 from sourcelab.sources.registry import SourceRegistry
 from sourcelab.sources.trust import trust_weight
@@ -69,7 +69,7 @@ class PocketIndex:
         dim: int = 128,
         backend_name: str = "hash",
         store_name: str = "memory",
-    ) -> "PocketIndex":
+    ) -> PocketIndex:
         """Create a PocketIndex from a SourceRegistry.
 
         Args:
@@ -85,7 +85,7 @@ class PocketIndex:
         cls,
         registry: SourceRegistry,
         config: object,
-    ) -> "PocketIndex":
+    ) -> PocketIndex:
         cfg = config
         return cls._from_registry(
             registry,
@@ -107,7 +107,7 @@ class PocketIndex:
         chunking_strategy: str | None = None,
         chunking_max_tokens: int = 512,
         chunking_overlap_tokens: int = 64,
-    ) -> "PocketIndex":
+    ) -> PocketIndex:
         """Internal factory with shared logic for all entry points."""
         chunks: list[SourceChunk] = []
         titles: dict[str, str] = {}

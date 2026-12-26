@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from sourcelab.harness.schemas import ArtifactRecord
 
-
 # All artifacts in the order they are produced
 ARTIFACT_ORDER = [
     # 1. Source registry
@@ -236,8 +235,6 @@ def get_artifact_record(
     required: bool = True,
 ) -> ArtifactRecord:
     """Get an artifact record for a given artifact name."""
-    from pathlib import Path
-
     path = run_dir / artifact_name
     exists = path.exists()
     sha256 = ""
@@ -285,7 +282,6 @@ def build_artifact_inventory(run_dir) -> list[ArtifactRecord]:
 
     records = []
     required_set = set(REQUIRED_ARTIFACTS)
-    optional_set = set(OPTIONAL_ARTIFACTS)
 
     for artifact_name in ARTIFACT_ORDER:
         is_required = artifact_name in required_set

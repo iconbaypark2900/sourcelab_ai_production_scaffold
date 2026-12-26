@@ -52,7 +52,6 @@ def run_claim_gold_eval(
     for idx, case in enumerate(cases):
         claim = case.get("claim", "")
         expected_status = case.get("expected_status", "supported")
-        severity = case.get("severity", "medium")
         should_block = case.get("should_block", False)
         description = case.get("description", f"Case {idx + 1}")
 
@@ -69,7 +68,6 @@ def run_claim_gold_eval(
         try:
             result = verify_fn(claim)
             actual_status = result.get("support_status", "unknown")
-            actual_severity = result.get("severity", "medium")
 
             # Normalize status values
             status_map = {
@@ -107,8 +105,8 @@ def run_claim_gold_eval(
                 failures.append(GoldenEvalFailure(
                     case_index=idx,
                     case_description=description,
-                    expected=f"Blocked (unsupported/needs_review)",
-                    actual=f"Passed as supported",
+                    expected="Blocked (unsupported/needs_review)",
+                    actual="Passed as supported",
                     details=f"High-risk claim should not pass: {claim[:100]}...",
                 ))
                 continue

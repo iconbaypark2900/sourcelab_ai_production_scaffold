@@ -18,18 +18,18 @@ except ImportError:  # pragma: no cover
 
 if FastAPI:
     from sourcelab.api.config import get_config
-    from sourcelab.api.errors import api_error_handler, generic_error_handler, APIError
+    from sourcelab.api.errors import APIError, api_error_handler, generic_error_handler
+    from sourcelab.api.routes_batches import router as batches_router
+    from sourcelab.api.routes_evals import router as evals_router
+    from sourcelab.api.routes_learning import router as learning_router
+    from sourcelab.api.routes_lessons import router as lessons_router
+    from sourcelab.api.routes_models import router as models_router
+    from sourcelab.api.routes_retrieval import router as retrieval_router
+    from sourcelab.api.routes_runs import router as runs_router
+    from sourcelab.api.routes_source_packs import router as source_packs_router
+    from sourcelab.api.routes_sources import router as sources_router
     from sourcelab.api.schemas import HealthResponse, ReadinessResponse, VersionResponse
     from sourcelab.version import __version__
-    from sourcelab.api.routes_sources import router as sources_router
-    from sourcelab.api.routes_retrieval import router as retrieval_router
-    from sourcelab.api.routes_lessons import router as lessons_router
-    from sourcelab.api.routes_runs import router as runs_router
-    from sourcelab.api.routes_batches import router as batches_router
-    from sourcelab.api.routes_learning import router as learning_router
-    from sourcelab.api.routes_models import router as models_router
-    from sourcelab.api.routes_source_packs import router as source_packs_router
-    from sourcelab.api.routes_evals import router as evals_router
 
 
 if FastAPI:
@@ -85,7 +85,6 @@ if FastAPI:
 
         # Check source registry
         try:
-            from pathlib import Path
             config = get_config()
             registry_path = config.project_root / "data" / "source_registry.json"
             if registry_path.exists():
@@ -97,7 +96,6 @@ if FastAPI:
 
         # Check runs directory
         try:
-            from pathlib import Path
             config = get_config()
             runs_dir = config.project_root / "artifacts" / "runs"
             if runs_dir.exists():
@@ -122,6 +120,7 @@ if FastAPI:
     @app.post("/demo")
     def demo(topic: str = "post-quantum cryptography migration") -> dict:
         from pathlib import Path
+
         from sourcelab.core.pipeline import run_demo_pipeline
         return run_demo_pipeline(topic=topic, project_root=Path.cwd())
 

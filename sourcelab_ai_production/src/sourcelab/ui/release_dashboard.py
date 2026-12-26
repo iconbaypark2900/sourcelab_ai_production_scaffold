@@ -6,9 +6,8 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from sourcelab.harness.release_gate import _find_latest_run
 from sourcelab.release.bundle import get_release_bundle_status
-from sourcelab.ui.run_loader import get_latest_run, list_runs, summarize_run
+from sourcelab.ui.run_loader import get_latest_run, summarize_run
 from sourcelab.version import RELEASE_LABEL, __version__
 
 

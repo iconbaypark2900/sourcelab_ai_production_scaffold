@@ -88,7 +88,7 @@ def run_retrieval_gold_eval(
             failures.append(GoldenEvalFailure(
                 case_index=idx,
                 case_description=description,
-                expected=f"Valid query with expected sources",
+                expected="Valid query with expected sources",
                 actual="Empty query or no expected sources",
                 details="Invalid test case configuration",
             ))
@@ -134,7 +134,7 @@ def run_retrieval_gold_eval(
                 failures.append(GoldenEvalFailure(
                     case_index=idx,
                     case_description=description,
-                    expected=f"No forbidden sources in results",
+                    expected="No forbidden sources in results",
                     actual=f"Found forbidden sources: {forbidden_hits}",
                     details=f"Result sources: {result_source_ids}",
                 ))

@@ -10,7 +10,6 @@ from sourcelab.library.normalize import load_source_cards, normalize_library, sa
 from sourcelab.library.paths import ensure_library_layout, library_root
 from sourcelab.library.schemas import LibraryBuildReport, SourceQualityEntry, SourceQualityReport
 
-
 TRUST_SCORES = {"A": 1.0, "B": 0.85, "C": 0.7, "D": 0.5, "E": 0.3}
 
 

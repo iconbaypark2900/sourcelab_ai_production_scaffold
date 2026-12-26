@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from sourcelab.retrieval.index import PocketIndex
 from sourcelab.retrieval.bm25 import BM25Index
 from sourcelab.retrieval.hybrid_search import HybridSearch
-from sourcelab.sources.registry import SourceRegistry
+from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.chunker import simple_chunk_source
+from sourcelab.sources.registry import SourceRegistry
 
 
 def test_search_returns_source_linked_chunks():
@@ -108,7 +108,7 @@ def test_hybrid_search_diagnostics_contain_score_components():
     assert len(diagnostics.vector_scores) == len(results)
     assert len(diagnostics.trust_weights) == len(results)
     # Scores should be in [0, 1] range
-    for kw, vec in zip(diagnostics.keyword_scores, diagnostics.vector_scores):
+    for kw, vec in zip(diagnostics.keyword_scores, diagnostics.vector_scores, strict=True):
         assert 0 <= kw <= 1
         assert 0 <= vec <= 1
 

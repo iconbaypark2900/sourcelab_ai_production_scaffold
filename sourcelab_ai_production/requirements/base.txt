@@ -1,3 +1,4 @@
 # Core dependencies (matches pyproject.toml [project.dependencies])
 pydantic>=2.0
 numpy>=1.24
+defusedxml>=0.7.1

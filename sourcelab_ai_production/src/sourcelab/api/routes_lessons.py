@@ -7,7 +7,8 @@ Instruction:
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Path as PathParam
+from fastapi import APIRouter
+from fastapi import Path as PathParam
 
 from sourcelab.api.schemas import (
     BatchCreateRequest,

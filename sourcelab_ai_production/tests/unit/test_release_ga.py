@@ -9,10 +9,13 @@ from pathlib import Path
 
 from sourcelab.cli import build_parser, cmd_doctor, cmd_release_bundle, cmd_release_checksums
 from sourcelab.doctor import run_doctor
-from sourcelab.release.bundle import BUNDLE_DIR_NAME, build_release_bundle, get_release_bundle_status
+from sourcelab.release.bundle import (
+    BUNDLE_DIR_NAME,
+    build_release_bundle,
+    get_release_bundle_status,
+)
 from sourcelab.release.checksums import write_release_checksums
 from sourcelab.ui.release_dashboard import load_release_dashboard_summary
-from sourcelab.version import __version__
 
 
 def _run_json_cmd(func, args) -> dict:

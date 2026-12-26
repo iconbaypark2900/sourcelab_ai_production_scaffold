@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
+from sourcelab.generation.schemas import GeneratedLesson, GeneratedLessonPackage
 from sourcelab.library.io import utc_now
 from sourcelab.research.genericness import build_genericness_report
 from sourcelab.research.planner import build_research_plan
 from sourcelab.research.schemas import SourceCoverageReport
-from sourcelab.generation.schemas import GeneratedLesson, GeneratedLessonPackage
 
 
 def test_specific_topic_scores_lower_genericness():

@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 import time
 import urllib.request
-import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
+
+from defusedxml.ElementTree import fromstring
 
 from sourcelab.library.io import save_json, sha256_text, utc_now
 from sourcelab.library.paths import ensure_library_layout, library_root
@@ -21,7 +22,7 @@ DEFAULT_DELAY_SECONDS = 3.0
 
 
 def _parse_arxiv_feed(xml_text: str) -> list[dict]:
-    root = ET.fromstring(xml_text)
+    root = fromstring(xml_text)
     entries = []
     for entry in root.findall("atom:entry", ATOM_NS):
         entry_id = entry.findtext("atom:id", default="", namespaces=ATOM_NS)

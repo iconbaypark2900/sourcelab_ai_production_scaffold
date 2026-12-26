@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from sourcelab.library.io import utc_now
-from sourcelab.research.schemas import GenericnessReport, SourceCoverageReport, TopicProfileUpdate
+from sourcelab.research.schemas import GenericnessReport, SourceCoverageReport
 from sourcelab.research.topic_profile import (
     apply_topic_profile_update,
     build_topic_profile_update,

@@ -15,9 +15,9 @@ from pathlib import Path
 from sourcelab.ui.release_dashboard import load_release_dashboard_summary
 from sourcelab.ui.run_loader import (
     list_runs,
+    load_artifact_inventory,
     load_json_artifact,
     load_markdown_artifact,
-    load_artifact_inventory,
 )
 
 

@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from sourcelab.research.planner import build_research_plan, topic_slug
+from sourcelab.research.planner import build_research_plan
+from sourcelab.research.slugs import topic_slug
 
 
 def test_topic_slug_normalizes():

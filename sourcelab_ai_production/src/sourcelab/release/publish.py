@@ -6,7 +6,12 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sourcelab.release.artifact_names import ATTESTATION_FILENAME, MANIFEST_FILENAME, REPORT_FILENAME, SBOM_FILENAME
+from sourcelab.release.artifact_names import (
+    ATTESTATION_FILENAME,
+    MANIFEST_FILENAME,
+    REPORT_FILENAME,
+    SBOM_FILENAME,
+)
 from sourcelab.release.bundle import BUNDLE_DIR_NAME
 from sourcelab.release.signing import SIGNATURE_FILENAME, SIGNATURE_PLAN_FILENAME
 from sourcelab.version import RELEASE_LABEL, __version__

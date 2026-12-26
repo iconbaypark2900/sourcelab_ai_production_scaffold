@@ -12,13 +12,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from sourcelab.harness.schemas import HarnessCheck, HarnessReport
 from sourcelab.harness.artifact_inventory import (
-    REQUIRED_ARTIFACTS,
     OPTIONAL_ARTIFACTS,
     build_artifact_inventory,
 )
 from sourcelab.harness.schema_validators import validate_all_schemas
+from sourcelab.harness.schemas import HarnessCheck
 
 # Minimum citation resolution rate for release gate
 # Lowered to 0.3 for demo compatibility - production should use 0.8
@@ -337,7 +336,7 @@ class HarnessRunner:
 
     def _validate_proof_bundle_v2(self, run_dir: Path) -> list[HarnessCheck]:
         """Validate proof bundle v2 artifacts.
-        
+
         Note: proof_bundle_manifest.json is NOT checked here because it is written
         AFTER the harness validation (it records the state of all other artifacts).
         """
@@ -476,7 +475,6 @@ class HarnessRunner:
                 mastery_data = json.loads(mastery_path.read_text(encoding="utf-8"))
                 mastery_before = mastery_data.get("topic_mastery_before")
                 mastery_after = mastery_data.get("topic_mastery_after")
-                multiplier = mastery_data.get("difficulty_multiplier")
 
                 if mastery_before is not None and not (0.0 <= mastery_before <= 1.0):
                     checks.append(HarnessCheck(
@@ -556,7 +554,6 @@ class HarnessRunner:
                 report_data = json.loads(report_path.read_text(encoding="utf-8"))
                 overall_score = report_data.get("overall_score")
                 recommended_focus = report_data.get("recommended_focus", "")
-                human_review_flag = report_data.get("human_review_flag")
 
                 if overall_score is not None and not (0.0 <= overall_score <= 1.0):
                     checks.append(HarnessCheck(

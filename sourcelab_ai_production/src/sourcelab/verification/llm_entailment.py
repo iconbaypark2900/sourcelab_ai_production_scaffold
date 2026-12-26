@@ -16,7 +16,6 @@ from sourcelab.models.prompts import PromptTemplates
 from sourcelab.models.schemas import ModelRequest, ModelResponse
 from sourcelab.verification.schemas import EvidenceMatch
 
-
 # Map LLM entailment labels to numeric scores
 LABEL_TO_SCORE: dict[str, float] = {
     "supported": 1.0,
@@ -123,7 +122,7 @@ class LLMEntailmentScorer:
     ) -> str:
         evidence_lines: list[str] = []
         source_ids: list[str] = []
-        for i, match in enumerate(evidence_matches[:5]):
+        for _i, match in enumerate(evidence_matches[:5]):
             source_ids.append(match.source_id)
             evidence_lines.append(
                 f"  [{match.source_id} (tier {match.trust_tier.value})] "

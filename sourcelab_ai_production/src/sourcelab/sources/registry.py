@@ -50,6 +50,19 @@ def make_unique_source_id(base_id: str, existing_ids: set[str]) -> str:
     return f"{base_id}_{counter}"
 
 
+def _project_root(registry_path: Path) -> Path | None:
+    """Return the project a registry belongs to: the parent of its data folder."""
+    data_dir = registry_path.resolve().parent
+    return data_dir.parent if data_dir.name == "data" else None
+
+
+def same_file(first: str | None, second: str | None) -> bool:
+    """Say whether two registry paths name one file, relative or absolute."""
+    if not first or not second:
+        return first == second
+    return Path(first).resolve() == Path(second).resolve()
+
+
 class SourceRegistry:
     """In-memory registry for the scaffold; replace with Postgres in production."""
 
@@ -61,18 +74,32 @@ class SourceRegistry:
         return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
     @classmethod
-    def load_from_json(cls, registry_path: Path) -> "SourceRegistry":
+    def load_from_json(cls, registry_path: Path) -> SourceRegistry:
         """Load registry from a JSON file. Raises FileNotFoundError if missing."""
         if not registry_path.exists():
             raise FileNotFoundError(f"Registry file not found: {registry_path}")
         data = json.loads(registry_path.read_text(encoding="utf-8"))
         sources = [SourceRecord(**entry) for entry in data.get("sources", [])]
+        root = _project_root(registry_path)
+        for source in sources:
+            if root and source.path and not Path(source.path).is_absolute():
+                in_project = root / source.path
+                if in_project.exists():
+                    source.path = str(in_project)
         return cls(sources=sources)
 
     def save_to_json(self, registry_path: Path) -> None:
-        """Save the registry to a JSON file."""
+        """Save the registry to a JSON file.
+
+        A file inside the project is stored by its path from the project root,
+        so the registry still points at it on another machine.
+        """
         registry_path.parent.mkdir(parents=True, exist_ok=True)
         data = {"sources": [s.model_dump(mode="json") for s in self.sources]}
+        root = _project_root(registry_path)
+        for entry in data["sources"]:
+            if root and entry["path"] and Path(entry["path"]).is_relative_to(root):
+                entry["path"] = Path(entry["path"]).relative_to(root).as_posix()
         registry_path.write_text(json.dumps(data, indent=2, default=str), encoding="utf-8")
 
     def validate(self) -> list[str]:
@@ -127,7 +154,7 @@ class SourceRegistry:
     def upsert_by_path(self, source: SourceRecord) -> bool:
         """Insert or update a source based on its path. Returns True if updated."""
         for i, existing in enumerate(self.sources):
-            if existing.path == source.path:
+            if same_file(existing.path, source.path):
                 # Update hash and retrieved_at, keep existing metadata
                 self.sources[i] = SourceRecord(
                     source_id=existing.source_id,
@@ -146,7 +173,7 @@ class SourceRegistry:
         return False
 
     @classmethod
-    def bootstrap_demo(cls, project_root: Path) -> "SourceRegistry":
+    def bootstrap_demo(cls, project_root: Path) -> SourceRegistry:
         """Create a registry from local demo sources."""
         source_dir = project_root / "data" / "demo_sources"
         sources: list[SourceRecord] = []
@@ -246,7 +273,7 @@ class SourceRegistry:
         ]
 
     @classmethod
-    def load_default(cls, project_root: Path) -> "SourceRegistry":
+    def load_default(cls, project_root: Path) -> SourceRegistry:
         """Load the persisted registry or fall back to demo bootstrap."""
         registry_path = project_root / "data" / REGISTRY_FILENAME
         if registry_path.exists():
@@ -254,7 +281,7 @@ class SourceRegistry:
         return cls.bootstrap_demo(project_root)
 
     @classmethod
-    def for_pack(cls, project_root: Path, pack_name: str, source_ids: set[str] | None = None) -> "SourceRegistry":
+    def for_pack(cls, project_root: Path, pack_name: str, source_ids: set[str] | None = None) -> SourceRegistry:
         """Build a retrieval registry scoped to one source pack."""
         registry = cls.load_default(project_root)
         if source_ids is None:

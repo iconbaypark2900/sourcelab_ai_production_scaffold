@@ -82,7 +82,7 @@ class HybridSearch:
         vector_weight: float = 0.45,
         trust_weight_value: float = 0.15,
         freshness_weight: float = 0.05,
-    ) -> "HybridSearch":
+    ) -> HybridSearch:
         """Create a HybridSearch from a SourceRegistry (legacy)."""
         return cls._from_registry_impl(
             registry, dim=dim,
@@ -97,7 +97,7 @@ class HybridSearch:
         cls,
         registry,
         config: object,
-    ) -> "HybridSearch":
+    ) -> HybridSearch:
         """Create a HybridSearch from a SourceRegistry with a RetrievalConfig."""
         cfg = config
         return cls._from_registry_impl(
@@ -124,7 +124,7 @@ class HybridSearch:
         chunking_strategy: str | None = None,
         chunking_max_tokens: int = 512,
         chunking_overlap_tokens: int = 64,
-    ) -> "HybridSearch":
+    ) -> HybridSearch:
         """Internal factory shared by both entry points."""
         from sourcelab.sources.chunker import simple_chunk_source
 

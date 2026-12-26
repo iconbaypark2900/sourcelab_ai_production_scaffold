@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from sourcelab.release.config import ReleaseThresholds, get_default_thresholds
-from sourcelab.release.schemas import ReleaseManifest
-from sourcelab.release.manifest import build_release_manifest
 from sourcelab.release.checklist import run_release_checklist
+from sourcelab.release.config import ReleaseThresholds, get_default_thresholds
+from sourcelab.release.manifest import build_release_manifest
+from sourcelab.release.schemas import ReleaseManifest
 from sourcelab.version import __version__
 
 

@@ -8,28 +8,14 @@ Instruction:
 
 from __future__ import annotations
 
-import json
-import tempfile
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from sourcelab.core.models import SourceChunk, SourceRecord
-from sourcelab.retrieval.embedding_backends import (
-    HashEmbeddingBackend,
-    OpenAICompatibleEmbeddingBackend,
-    available_embedding_backends,
-    get_embedding_backend,
-)
-from sourcelab.retrieval.vector_store import (
-    InMemoryVectorStore,
-    JsonVectorStore,
-    get_vector_store,
-)
-from sourcelab.retrieval.index import PocketIndex
-from sourcelab.retrieval.hybrid_search import HybridSearch
+from sourcelab.core.models import SourceChunk
 from sourcelab.retrieval.compression import (
+    available_compression_adapters,
     binary_dequantize,
     binary_quantize,
     compression_report,
@@ -41,10 +27,22 @@ from sourcelab.retrieval.compression import (
     int8_quantize,
     product_dequantize,
     product_quantize,
-    available_compression_adapters,
 )
+from sourcelab.retrieval.config import HybridSearchWeights, RetrievalConfig
+from sourcelab.retrieval.embedding_backends import (
+    HashEmbeddingBackend,
+    OpenAICompatibleEmbeddingBackend,
+    available_embedding_backends,
+    get_embedding_backend,
+)
+from sourcelab.retrieval.evaluation import (
+    evaluate_retrieval,
+    format_evaluation_report,
+    load_eval_fixtures,
+)
+from sourcelab.retrieval.hybrid_search import HybridSearch
+from sourcelab.retrieval.index import PocketIndex
 from sourcelab.retrieval.reranker import (
-    BaseReranker,
     LengthNormalizedReranker,
     ReciprocalRankFusionReranker,
     Reranker,
@@ -52,27 +50,21 @@ from sourcelab.retrieval.reranker import (
     available_rerankers,
     get_reranker,
 )
-from sourcelab.retrieval.config import RetrievalConfig, HybridSearchWeights
-from sourcelab.retrieval.evaluation import (
-    load_eval_fixtures,
-    evaluate_retrieval,
-    format_evaluation_report,
-)
 from sourcelab.retrieval.schemas import (
+    CompressionReport,
     EmbeddingRecord,
-    EmbeddingBackendInfo,
-    VectorStoreRecord,
-    VectorSearchRequest,
-    VectorSearchResult,
-    HybridSearchRequest,
-    HybridSearchResult,
+    IndexManifest,
     RetrievalDiagnostics,
     RetrievalEvaluationReport,
-    CompressionReport,
-    IndexManifest,
+    VectorSearchResult,
+    VectorStoreRecord,
+)
+from sourcelab.retrieval.vector_store import (
+    InMemoryVectorStore,
+    JsonVectorStore,
+    get_vector_store,
 )
 from sourcelab.sources.registry import SourceRegistry
-
 
 # ============================================================================
 # Test Fixtures
@@ -204,7 +196,7 @@ class TestSentenceTransformersBackend:
         """Should raise ImportError with clear message if sentence-transformers missing."""
         # This test assumes sentence-transformers is not installed
         try:
-            from sentence_transformers import SentenceTransformer
+            import sentence_transformers  # noqa: F401 -- only asks if it is there
             pytest.skip("sentence-transformers is installed")
         except ImportError:
             pass

@@ -10,6 +10,7 @@ requires-python = ">=3.10"
 dependencies = [
   "pydantic>=2.0",
   "numpy>=1.24",
+  "defusedxml>=0.7.1",
 ]
 
 [project.optional-dependencies]
@@ -20,7 +21,7 @@ retrieval = ["sentence-transformers>=3.0", "faiss-cpu>=1.8"]
 models = ["httpx>=0.27"]
 postgres = ["psycopg[binary]>=3.1"]
 qdrant = ["qdrant-client>=1.7"]
-dev = ["pytest>=8.0", "ruff>=0.4"]
+dev = ["pytest>=8.0", "ruff~=0.17.8"]
 
 [project.scripts]
 sourcelab = "sourcelab.cli:main"
@@ -37,3 +38,38 @@ markers = [
 
 [tool.ruff]
 line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Each family enforces a written standard; docs/STANDARDS.md gives the sources.
+#   E, W   pycodestyle   PEP 8 layout
+#   F      pyflakes      undefined and unused names
+#   I      isort         PEP 8 import order
+#   N      pep8-naming   PEP 8 names
+#   D      pydocstyle    PEP 257 docstrings, sections in the Google layout
+#   UP     pyupgrade     syntax of the oldest supported Python
+#   B      bugbear       likely bugs
+#   C4     comprehensions
+#   SIM    simpler control flow
+#   S      bandit        security checks
+# Selected explicitly: the default rule set changes between ruff releases.
+select = ["E", "W", "F", "I", "N", "D", "UP", "B", "C4", "SIM", "S"]
+# Not enforced yet: D1 (a docstring on every public name) and E501 (long
+# lines). docs/STANDARDS.md says how many places each one covers.
+ignore = ["D1", "E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# pytest's own idiom is the bare assert.
+"tests/**" = ["S101", "S108", "S603"]
+# These run git, gpg, bash or this project's own scripts with fixed arguments.
+"scripts/bootstrap_sourcelab_source_packs.py" = ["S603"]
+"src/sourcelab/{cli,doctor}.py" = ["S603", "S607"]
+"src/sourcelab/release/{changelog,signing}.py" = ["S603", "S607"]
+"src/sourcelab/research/manifest_repair.py" = ["S603", "S607"]
+# The addresses are constants of the module: arXiv, NVD and PubMed over https.
+"src/sourcelab/library/collectors/*.py" = ["S310"]
+# The table name is checked in __init__; every value is a bound parameter.
+"src/sourcelab/retrieval/vector_store.py" = ["S608"]

@@ -1,10 +1,9 @@
 """Tests for tokenizer-aware chunking."""
 
-from pathlib import Path
 
 import pytest
 
-from sourcelab.core.models import SourceChunk, SourceRecord
+from sourcelab.core.models import SourceRecord
 from sourcelab.retrieval.chunking import (
     CHUNKING_STRATEGIES,
     TokenChunker,
@@ -12,12 +11,13 @@ from sourcelab.retrieval.chunking import (
     _strip_frontmatter,
     available_strategies,
     get_default_chunker,
+)
+from sourcelab.retrieval.chunking import (
     chunk_source as chunk_source_fn,
 )
 from sourcelab.retrieval.config import RetrievalConfig
 from sourcelab.sources.chunker import simple_chunk_source
 from sourcelab.sources.registry import SourceRegistry
-
 
 # ---------------------------------------------------------------------------
 # Frontmatter and section helpers

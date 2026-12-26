@@ -13,14 +13,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from sourcelab.core.models import LessonTask, SearchResult
+from sourcelab.generation.scenario_generator import ScenarioGenerator
 from sourcelab.generation.schemas import (
     ClaimCandidate,
     GeneratedLesson,
     GeneratedLessonPackage,
-    GeneratedScenario,
     GenerationTrace,
 )
-from sourcelab.generation.scenario_generator import ScenarioGenerator
 
 if TYPE_CHECKING:
     from sourcelab.generation.model_router import ModelRouter
@@ -110,7 +109,6 @@ class SourceGroundedLessonGenerator:
         )
 
         # Generate lesson content
-        top = search_results[0]
         lesson = self._generate_lesson_content(
             topic=topic,
             search_results=search_results,
@@ -158,7 +156,6 @@ class SourceGroundedLessonGenerator:
         chunk_ids: list[str],
     ) -> GeneratedLesson:
         """Generate lesson content from search results."""
-        top = search_results[0]
         source_previews = [r.text_preview for r in search_results[:3]]
 
         learning_objectives = [

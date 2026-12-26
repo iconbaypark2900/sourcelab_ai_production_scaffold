@@ -9,8 +9,6 @@ Instruction:
 
 from __future__ import annotations
 
-from typing import Literal
-
 from fastapi import APIRouter, Query
 
 from sourcelab.api.schemas import (
@@ -18,7 +16,6 @@ from sourcelab.api.schemas import (
     EvalsLatestResponse,
     EvalsRunRequest,
     EvalsRunResponse,
-    GoldenEvalSummaryResponse,
     PackThresholdResponse,
 )
 from sourcelab.api.services import (

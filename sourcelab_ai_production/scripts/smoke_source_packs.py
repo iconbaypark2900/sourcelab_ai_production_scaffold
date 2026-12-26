@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-smoke_source_packs.py
+"""smoke_source_packs.py.
 
 Source Pack Smoke Matrix v1 — discover local source packs and run a lightweight
 validation matrix via sourcelab CLI subprocesses.
@@ -21,10 +20,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:

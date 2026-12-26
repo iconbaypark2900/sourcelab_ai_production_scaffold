@@ -7,8 +7,10 @@ Instruction:
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Path as PathParam
+from fastapi import APIRouter
+from fastapi import Path as PathParam
 
+from sourcelab.api import services
 from sourcelab.api.schemas import (
     SourceActionRequest,
     SourceActionResponse,
@@ -22,7 +24,6 @@ from sourcelab.api.services import (
     approve_source,
     archive_source,
     get_source,
-    ingest_source,
     list_sources,
     reject_source,
     validate_sources,
@@ -69,10 +70,10 @@ def approve_source_by_id(
 @router.post("/{source_id}/reject", response_model=SourceActionResponse)
 def reject_source_by_id(
     source_id: str = PathParam(..., description="Source ID"),
-    request: SourceActionRequest = SourceActionRequest(),
+    request: SourceActionRequest | None = None,
 ) -> SourceActionResponse:
     """Reject a source."""
-    result = reject_source(source_id, reason=request.reason)
+    result = reject_source(source_id, reason=request.reason if request else "")
     return SourceActionResponse(**result)
 
 
@@ -88,7 +89,7 @@ def archive_source_by_id(
 @router.post("/ingest", response_model=SourceIngestResponse)
 def ingest_source(request: SourceIngestRequest) -> SourceIngestResponse:
     """Ingest a source file and register it."""
-    result = ingest_source(
+    result = services.ingest_source(
         source_id=request.source_id,
         path=request.path,
         title=request.title,

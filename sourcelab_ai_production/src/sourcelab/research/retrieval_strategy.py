@@ -5,8 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
-
 from sourcelab.core.models import SearchResult, SourceChunk, SourceRecord
 from sourcelab.library.io import load_model, utc_now
 from sourcelab.library.normalize import load_source_cards
@@ -97,9 +95,9 @@ def _load_library_silver_chunks(project_root: Path, plan: ResearchPlan) -> list[
         card = cards.get(lib_chunk.source_id)
         if card is None:
             continue
-        if target_domains and not (set(card.domain_tags) & target_domains):
-            if "user_project_library" not in card.domain_tags:
-                continue
+        off_topic = target_domains and not (set(card.domain_tags) & target_domains)
+        if off_topic and "user_project_library" not in card.domain_tags:
+            continue
         indexed.append(
             IndexedChunk(
                 chunk=SourceChunk(

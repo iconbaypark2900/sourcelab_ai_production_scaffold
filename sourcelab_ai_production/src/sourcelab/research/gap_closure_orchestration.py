@@ -7,7 +7,9 @@ from pathlib import Path
 from typing import Any
 
 from sourcelab.core.pipeline import run_answer_submit, run_lesson_create
+from sourcelab.learning.schemas import AnswerReviewV2
 from sourcelab.library.io import load_model, utc_now
+from sourcelab.library.schemas import SourceExpansionSuggestions
 from sourcelab.research.expansion_execution import (
     CollectorRunner,
     write_library_expansion_execution,
@@ -18,8 +20,6 @@ from sourcelab.research.library_expansion_plan import (
     maybe_write_library_expansion_plan,
 )
 from sourcelab.research.manifest_repair import run_manifest_repair
-from sourcelab.library.schemas import SourceExpansionSuggestions
-from sourcelab.learning.schemas import AnswerReviewV2
 from sourcelab.research.schemas import (
     GapClosureOrchestrationMode,
     GapClosureOrchestrationReport,
@@ -30,9 +30,8 @@ from sourcelab.research.schemas import (
     SourceCoverageReport,
     TopicProfileUpdate,
 )
-from sourcelab.research.topic_profile import record_orchestration_completion
 from sourcelab.research.source_promotion import write_source_promotion_report
-
+from sourcelab.research.topic_profile import record_orchestration_completion
 
 LessonCreateRunner = Callable[..., dict[str, Any]]
 AnswerSubmitRunner = Callable[..., dict[str, Any]]
@@ -133,7 +132,7 @@ def build_orchestration_workflow_commands(
     followup = build_followup_lesson_command(topic, source_pack, difficulty)
     if create_followup:
         commands.append(followup)
-        commands.append(f"sourcelab research gap-closure --run latest")
+        commands.append("sourcelab research gap-closure --run latest")
     else:
         commands.append(f"# After follow-up lesson: {followup}")
         commands.append("# Then compare: sourcelab research gap-closure --run latest")

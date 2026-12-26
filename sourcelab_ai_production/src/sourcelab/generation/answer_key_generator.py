@@ -68,7 +68,7 @@ class AnswerKeyGenerator:
         what_not_to_claim = [
             f"Do not claim specific timelines for {package.topic} without source evidence",
             f"Do not assume all teams have the same {package.topic} maturity level",
-            f"Do not conflate short-term operational risk with long-term strategic risk",
+            "Do not conflate short-term operational risk with long-term strategic risk",
         ]
 
         # Sample strong answer

@@ -10,8 +10,6 @@ from sourcelab.evals.pack_scope import get_pack_scoped_registry
 from sourcelab.learning.answer_scorer import AnswerScorer
 from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.source_pack import install_source_pack
-from sourcelab.learning.answer_scorer import HIGH_RISK_PATTERNS
-
 
 TOPIC = "post-quantum cryptography migration"
 

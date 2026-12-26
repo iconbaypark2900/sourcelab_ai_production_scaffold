@@ -13,6 +13,7 @@ Instruction:
 from __future__ import annotations
 
 import json
+import uuid
 from abc import ABC, abstractmethod
 from pathlib import Path
 
@@ -142,7 +143,7 @@ class InMemoryVectorStore(BaseVectorStore):
         return len(self._records)
 
     def list_source_ids(self) -> list[str]:
-        return list(set(r.source_id for r in self._records.values()))
+        return list({r.source_id for r in self._records.values()})
 
     def info(self) -> dict:
         return {
@@ -255,7 +256,7 @@ class JsonVectorStore(BaseVectorStore):
         return len(self._records)
 
     def list_source_ids(self) -> list[str]:
-        return list(set(r.source_id for r in self._records.values()))
+        return list({r.source_id for r in self._records.values()})
 
     def info(self) -> dict:
         return {
@@ -315,7 +316,7 @@ class FaissVectorStore(BaseVectorStore):
 
             results: list[VectorSearchResult] = []
             rank = 1
-            for score, idx in zip(scores[0], indices[0]):
+            for score, idx in zip(scores[0], indices[0], strict=True):
                 if idx < 0 or idx >= len(self._chunk_ids):
                     continue
                 chunk_id = self._chunk_ids[idx]
@@ -395,7 +396,7 @@ class FaissVectorStore(BaseVectorStore):
         return len(self._records)
 
     def list_source_ids(self) -> list[str]:
-        return list(set(r.source_id for r in self._records.values()))
+        return list({r.source_id for r in self._records.values()})
 
     def info(self) -> dict:
         return {
@@ -406,6 +407,15 @@ class FaissVectorStore(BaseVectorStore):
             "persistent": False,
             "dimension": self._dim,
         }
+
+
+def _qdrant_point_id(chunk_id: str) -> str:
+    """Return the point ID for a chunk.
+
+    Qdrant accepts only an unsigned integer or a UUID, and refuses a chunk ID.
+    The same chunk ID always gives the same UUID.
+    """
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"sourcelab:{chunk_id}"))
 
 
 class QdrantVectorStore(BaseVectorStore):
@@ -461,7 +471,7 @@ class QdrantVectorStore(BaseVectorStore):
                 collection_name=self._collection_name,
                 points=[
                     PointStruct(
-                        id=record.chunk_id,
+                        id=_qdrant_point_id(record.chunk_id),
                         vector=record.embedding,
                         payload={
                             "chunk_id": record.chunk_id,
@@ -485,7 +495,7 @@ class QdrantVectorStore(BaseVectorStore):
         source_ids: list[str] | None = None,
     ) -> list[VectorSearchResult]:
         if self._available and self._client is not None:
-            from qdrant_client.models import Filter, FieldCondition, MatchAny
+            from qdrant_client.models import FieldCondition, Filter, MatchAny
 
             query_filter = None
             if source_ids:
@@ -495,12 +505,12 @@ class QdrantVectorStore(BaseVectorStore):
                     ]
                 )
 
-            hits = self._client.search(
+            hits = self._client.query_points(
                 collection_name=self._collection_name,
-                query_vector=query_embedding,
+                query=query_embedding,
                 limit=top_k,
                 query_filter=query_filter,
-            )
+            ).points
 
             results: list[VectorSearchResult] = []
             for rank, hit in enumerate(hits, 1):
@@ -565,7 +575,7 @@ class QdrantVectorStore(BaseVectorStore):
             if self._available and self._client is not None:
                 self._client.delete(
                     collection_name=self._collection_name,
-                    points_selector=[chunk_id],
+                    points_selector=[_qdrant_point_id(chunk_id)],
                 )
             return True
         return False
@@ -585,7 +595,7 @@ class QdrantVectorStore(BaseVectorStore):
         return len(self._records)
 
     def list_source_ids(self) -> list[str]:
-        return list(set(r.source_id for r in self._records.values()))
+        return list({r.source_id for r in self._records.values()})
 
     def info(self) -> dict:
         return {
@@ -624,6 +634,9 @@ class PgVectorStore(BaseVectorStore):
         self._connection_string = connection_string or os.environ.get(
             "SOURCELAB_DATABASE_URL", ""
         )
+        # A table name cannot be a bound parameter, so only a plain name is taken.
+        if not table_name.isidentifier():
+            raise ValueError(f"not a valid table name: {table_name!r}")
         self._table_name = table_name
         self._records: dict[str, VectorStoreRecord] = {}
         self._conn = None
@@ -802,7 +815,7 @@ class PgVectorStore(BaseVectorStore):
         return len(self._records)
 
     def list_source_ids(self) -> list[str]:
-        return list(set(r.source_id for r in self._records.values()))
+        return list({r.source_id for r in self._records.values()})
 
     def info(self) -> dict:
         return {

@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Path as PathParam
+from fastapi import APIRouter
+from fastapi import Path as PathParam
 from fastapi.responses import PlainTextResponse
 
 from sourcelab.api.schemas import (
-    BatchDetailResponse,
-    BatchListResponse,
-    BatchListItemResponse,
-    BatchReportResponse,
     AnswerCompareResponse,
+    BatchDetailResponse,
+    BatchListItemResponse,
+    BatchListResponse,
+    BatchReportResponse,
     RunComparisonResponse,
 )
 from sourcelab.api.services import (

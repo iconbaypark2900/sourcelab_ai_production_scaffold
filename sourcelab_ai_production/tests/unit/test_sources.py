@@ -1,12 +1,12 @@
 from pathlib import Path
 
-from sourcelab.sources.registry import (
-    SourceRegistry,
-    normalize_source_id,
-    make_unique_source_id,
-    SUPPORTED_EXTENSIONS,
-)
 from sourcelab.sources.chunker import simple_chunk_source
+from sourcelab.sources.registry import (
+    SUPPORTED_EXTENSIONS,
+    SourceRegistry,
+    make_unique_source_id,
+    normalize_source_id,
+)
 
 
 def test_demo_registry_has_sources():
@@ -77,7 +77,6 @@ def test_ingest_folder_with_markdown_files(tmp_path):
     registry.save_to_json(registry_path)
 
     # Ingest
-    from datetime import datetime, timezone
     import hashlib
 
     files = sorted(source_dir.glob("*.md"))
@@ -126,7 +125,6 @@ def test_duplicate_ingest_does_not_duplicate(tmp_path):
 
     # First ingest
     import hashlib
-    from datetime import datetime, timezone
 
     for filepath in source_dir.glob("*.md"):
         text = filepath.read_text(encoding="utf-8")
@@ -177,11 +175,10 @@ def test_changed_file_updates_hash(tmp_path):
     filepath = source_dir / "doc1.md"
     filepath.write_text("Original content", encoding="utf-8")
 
-    registry_path = data_dir / "source_registry.json"
+    data_dir / "source_registry.json"
     registry = SourceRegistry(sources=[])
 
     import hashlib
-    from datetime import datetime, timezone
 
     # First ingest
     text = filepath.read_text(encoding="utf-8")
@@ -242,8 +239,9 @@ def test_unsupported_file_types_are_ignored(tmp_path):
 
 def test_invalid_trust_tier_fails(tmp_path):
     """Invalid trust tier should be rejected by validation."""
-    from sourcelab.core.models import SourceRecord
     from datetime import datetime, timezone
+
+    from sourcelab.core.models import SourceRecord
 
     record = SourceRecord(
         source_id="test",
@@ -284,7 +282,6 @@ def test_registry_validation_passes_after_ingestion(tmp_path):
     registry = SourceRegistry(sources=[])
 
     import hashlib
-    from datetime import datetime, timezone
 
     filepath = source_dir / "test_source.md"
     text = filepath.read_text(encoding="utf-8")

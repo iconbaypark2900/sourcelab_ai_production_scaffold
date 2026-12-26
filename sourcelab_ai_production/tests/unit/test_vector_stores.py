@@ -6,13 +6,20 @@ Tests cover:
 - Record management (add, get, delete, clear, count, list_source_ids)
 - Info method returns correct store metadata
 - Factory function creates correct store type
+- Qdrant's own in-process client stores, finds and deletes records
+
+No test here connects to a server. A developer may have a real Qdrant or
+PostgreSQL running, and `clear()` would empty a collection in it.
 """
 
 from __future__ import annotations
 
-import numpy as np
+import sys
 
-from sourcelab.retrieval.schemas import VectorStoreRecord, VectorSearchResult
+import numpy as np
+import pytest
+
+from sourcelab.retrieval.schemas import VectorStoreRecord
 from sourcelab.retrieval.vector_store import (
     BaseVectorStore,
     FaissVectorStore,
@@ -44,6 +51,14 @@ def _make_record(
 # ---------------------------------------------------------------------------
 # QdrantVectorStore — fallback tests (no qdrant-client installed)
 # ---------------------------------------------------------------------------
+
+
+@pytest.fixture(autouse=True)
+def no_database_clients(monkeypatch, request):
+    """Make both optional clients look uninstalled, whether they are or not."""
+    if "qdrant_store" not in request.fixturenames:
+        monkeypatch.setitem(sys.modules, "qdrant_client", None)
+    monkeypatch.setitem(sys.modules, "psycopg", None)
 
 
 class TestQdrantVectorStoreFallback:
@@ -250,3 +265,40 @@ class TestVectorStoreFactory:
 
         with pytest.raises(ValueError, match="Unknown vector store"):
             get_vector_store("nonexistent_store")
+
+
+# ---------------------------------------------------------------------------
+# QdrantVectorStore with Qdrant's own client, running inside the test
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def qdrant_store(monkeypatch):
+    qdrant_client = pytest.importorskip("qdrant_client")
+    local_client = qdrant_client.QdrantClient(":memory:")
+    monkeypatch.setattr(qdrant_client, "QdrantClient", lambda **_: local_client)
+    store = QdrantVectorStore(dim=2)
+    assert store._available is True
+    return store
+
+
+class TestQdrantVectorStoreWithClient:
+    def test_finds_the_nearest_record(self, qdrant_store):
+        qdrant_store.add(_make_record("c1", "src_a", [1.0, 0.0]))
+        qdrant_store.add(_make_record("c2", "src_b", [0.0, 1.0]))
+        results = qdrant_store.search([0.9, 0.1], top_k=1)
+        assert [(r.chunk_id, r.source_id, r.rank) for r in results] == [("c1", "src_a", 1)]
+
+    def test_search_keeps_to_the_named_sources(self, qdrant_store):
+        qdrant_store.add(_make_record("c1", "src_a", [1.0, 0.0]))
+        qdrant_store.add(_make_record("c2", "src_b", [0.0, 1.0]))
+        results = qdrant_store.search([1.0, 0.0], source_ids=["src_b"])
+        assert [r.chunk_id for r in results] == ["c2"]
+
+    def test_deleted_and_cleared_records_are_not_found(self, qdrant_store):
+        qdrant_store.add(_make_record("c1", embedding=[1.0, 0.0]))
+        qdrant_store.add(_make_record("c2", embedding=[0.0, 1.0]))
+        assert qdrant_store.delete("c1") is True
+        assert [r.chunk_id for r in qdrant_store.search([1.0, 0.0])] == ["c2"]
+        qdrant_store.clear()
+        assert qdrant_store.search([1.0, 0.0]) == []

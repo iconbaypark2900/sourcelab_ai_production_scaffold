@@ -7,19 +7,14 @@ Instruction:
 
 from pathlib import Path
 
-import pytest
-
 from sourcelab.core.models import SearchResult
 from sourcelab.generation.answer_key_generator import AnswerKeyGenerator
 from sourcelab.generation.lesson_generator import SourceGroundedLessonGenerator
 from sourcelab.generation.rubric_generator import RubricGenerator
-from sourcelab.generation.schemas import (
-    GeneratedAnswerKey,
-    GeneratedLessonPackage,
-    GeneratedRubric,
-    GenerationTrace,
-)
 from sourcelab.generation.scenario_generator import ScenarioGenerator
+from sourcelab.generation.schemas import (
+    GeneratedLessonPackage,
+)
 from sourcelab.generation.trace import create_generation_trace
 from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.registry import SourceRegistry

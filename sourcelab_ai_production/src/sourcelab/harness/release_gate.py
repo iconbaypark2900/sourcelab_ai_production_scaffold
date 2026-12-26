@@ -13,9 +13,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from sourcelab.harness.runner import HarnessRunner
 from sourcelab.harness.artifact_inventory import REQUIRED_ARTIFACTS
-from sourcelab.harness.schemas import ReleaseGateReport
 
 
 def verify_release(project_root: Path, strict: bool = False) -> dict:
@@ -492,9 +490,9 @@ def _check_golden_evals(project_root: Path) -> dict:
                 }
                 if pack_dir.name != required_pack:
                     other_pack_reports.append(pack_report)
-                if pass_rate < min_pass_rate or per_eval_failures:
-                    if pack_dir.name == required_pack:
-                        failed_packs.append(pack_report)
+                failed = pass_rate < min_pass_rate or per_eval_failures
+                if failed and pack_dir.name == required_pack:
+                    failed_packs.append(pack_report)
             except (json.JSONDecodeError, KeyError):
                 continue
 

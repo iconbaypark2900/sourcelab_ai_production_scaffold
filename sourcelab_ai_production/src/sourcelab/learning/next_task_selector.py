@@ -10,13 +10,15 @@ Instruction:
 from __future__ import annotations
 
 from sourcelab.core.models import AnswerReview, NextTaskDecision
+from sourcelab.learning.mastery import (
+    mastery_band,
+)
 from sourcelab.learning.schemas import (
     AnswerReviewV2,
     NextTaskRationale,
     SkillProfileV2,
 )
-from sourcelab.learning.mastery import mastery_band, should_increase_difficulty, should_increase_guidance
-from sourcelab.learning.skill_profile import get_weakest_criteria, get_topic_mastery
+from sourcelab.learning.skill_profile import get_topic_mastery, get_weakest_criteria
 
 
 class NextTaskSelector:

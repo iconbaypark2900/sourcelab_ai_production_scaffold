@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from sourcelab.generation.schemas import GeneratedLessonPackage
 from sourcelab.library.io import utc_now
 from sourcelab.research.schemas import (
     GenericnessReport,
@@ -12,7 +13,6 @@ from sourcelab.research.schemas import (
     ResearchPlan,
     SourceCoverageReport,
 )
-from sourcelab.generation.schemas import GeneratedLessonPackage
 
 GENERIC_PHRASES = (
     "best practices",

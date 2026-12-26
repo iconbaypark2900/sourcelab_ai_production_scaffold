@@ -15,7 +15,6 @@ from sourcelab.library.collectors.nvd import _parse_nvd_response, collect_nvd
 from sourcelab.library.collectors.pubmed import _parse_pubmed_xml, collect_pubmed
 from sourcelab.library.dedupe import build_dedupe_report, dedupe_library
 from sourcelab.library.expansion import (
-    build_expansion_suggestions,
     detect_thin_evidence,
     maybe_write_source_expansion_suggestions,
 )
@@ -24,18 +23,12 @@ from sourcelab.library.paths import ensure_library_layout
 from sourcelab.library.promote import promote_library
 from sourcelab.library.quality import quality_library, score_source_card
 from sourcelab.library.schemas import (
-    DedupeReport,
-    LibraryBuildReport,
-    LibraryManifest,
-    PromotionCandidate,
     RawSourceRecord,
     SourceCard,
     SourceChunk,
     SourceExpansionSuggestions,
-    SourceQualityReport,
 )
 from sourcelab.library.stats import library_stats
-
 
 SAMPLE_ARXIV_XML = """<?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom">

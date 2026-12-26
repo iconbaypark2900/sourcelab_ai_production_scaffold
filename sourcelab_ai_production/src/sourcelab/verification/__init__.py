@@ -7,9 +7,9 @@ Instruction:
 
 from sourcelab.verification.schemas import (
     AtomicClaim,
+    CitationResolutionResult,
     ClaimType,
     ClaimVerificationResult,
-    CitationResolutionResult,
     ConflictRecord,
     EvidenceMatch,
     HumanReviewItem,

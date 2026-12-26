@@ -365,9 +365,9 @@ def run_doctor(project_root: Path | None = None) -> dict:
         }
     )
 
-    from sourcelab.release.signing import get_signature_status
-    from sourcelab.release.publish import get_publish_plan_status
     from sourcelab.release.artifact_names import ATTESTATION_FILENAME, SBOM_FILENAME
+    from sourcelab.release.publish import get_publish_plan_status
+    from sourcelab.release.signing import get_signature_status
 
     signature_status = get_signature_status(root)
     publish_status = get_publish_plan_status(root)

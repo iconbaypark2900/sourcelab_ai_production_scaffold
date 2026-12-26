@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
 from sourcelab.evals.runner import (
     read_eval_history,
     snapshot_eval_history,

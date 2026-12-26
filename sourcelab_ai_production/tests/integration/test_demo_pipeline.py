@@ -62,7 +62,7 @@ def test_demo_pipeline_writes_generation_v2_artifacts(tmp_path):
 
 
 def test_lesson_create_produces_valid_output(tmp_path):
-    """sourcelab lesson create produces valid output."""
+    """Sourcelab lesson create produces valid output."""
     source_dir = tmp_path / "data" / "demo_sources"
     source_dir.mkdir(parents=True)
     source_dir.joinpath("nist_pqc_notes.md").write_text(

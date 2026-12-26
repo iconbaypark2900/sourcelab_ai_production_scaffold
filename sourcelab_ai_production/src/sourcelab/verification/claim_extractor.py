@@ -12,7 +12,6 @@ import re
 import uuid
 
 from sourcelab.generation.schemas import (
-    ClaimCandidate,
     GeneratedAnswerKey,
     GeneratedLesson,
     GeneratedLessonPackage,

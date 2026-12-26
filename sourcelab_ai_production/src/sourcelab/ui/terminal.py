@@ -8,9 +8,7 @@ Instruction:
 
 from __future__ import annotations
 
-from pathlib import Path
-
-from sourcelab.ui.run_loader import RunSummary, summarize_run
+from sourcelab.ui.run_loader import RunSummary
 
 
 def _format_score(score: float | None) -> str:

@@ -11,11 +11,10 @@ Instruction:
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 from sourcelab.core.models import SourceChunk, SourceRecord
-
 
 # GPT-2 / tiktoken-compatible regex pattern.
 # Uses Unicode-safe character classes (works on Python 3.12 without \p{L}).

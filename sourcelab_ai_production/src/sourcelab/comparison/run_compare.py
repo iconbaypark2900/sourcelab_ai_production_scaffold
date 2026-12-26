@@ -21,9 +21,9 @@ from sourcelab.comparison.schemas import (
 )
 from sourcelab.harness.artifact_inventory import REQUIRED_ARTIFACTS
 from sourcelab.ui.run_loader import (
+    load_artifact_inventory,
     load_json_artifact,
     load_markdown_artifact,
-    load_artifact_inventory,
     summarize_run,
 )
 
