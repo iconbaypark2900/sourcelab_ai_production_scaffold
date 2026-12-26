@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import time
-import uuid
 
 from sourcelab.models.schemas import ModelBackendInfo, ModelRequest, ModelResponse
 

@@ -32,27 +32,26 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sourcelab.core.pipeline import run_demo_pipeline, run_lesson_create, run_answer_submit
+from sourcelab.core.pipeline import run_answer_submit, run_demo_pipeline, run_lesson_create
+from sourcelab.doctor import run_doctor
 from sourcelab.harness.release_gate import verify_release
 from sourcelab.harness.runner import HarnessRunner
-from sourcelab.doctor import run_doctor
 from sourcelab.init_local import run_init_local
-from sourcelab.version import version_info
+from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.registry import (
-    SourceRegistry,
-    SUPPORTED_EXTENSIONS,
     VALID_TRUST_TIERS,
+    SourceRegistry,
     normalize_source_id,
+    same_file,
 )
 from sourcelab.sources.source_pack import (
-    list_source_packs,
-    load_source_pack_manifest,
-    install_source_pack,
-    validate_source_pack,
     doctor_source_pack,
+    install_source_pack,
+    list_source_packs,
     source_pack_status,
+    validate_source_pack,
 )
-from sourcelab.retrieval.index import PocketIndex
+from sourcelab.version import version_info
 
 
 def _json(data: object) -> None:
@@ -246,7 +245,7 @@ def cmd_sources_freshness(args: argparse.Namespace) -> None:
 
 def cmd_sources_quality(args: argparse.Namespace) -> None:
     """Generate source quality report."""
-    from sourcelab.sources.quality import generate_quality_report, format_quality_report
+    from sourcelab.sources.quality import format_quality_report, generate_quality_report
 
     registry_path = Path.cwd() / "data" / "source_registry.json"
     try:
@@ -261,7 +260,7 @@ def cmd_sources_quality(args: argparse.Namespace) -> None:
 
 
 def cmd_ingest_local(args: argparse.Namespace) -> None:
-    from sourcelab.sources.ingest_local import ingest_local_source, SUPPORTED_EXTENSIONS
+    from sourcelab.sources.ingest_local import SUPPORTED_EXTENSIONS, ingest_local_source
 
     source_dir = Path(args.folder)
     if not source_dir.is_dir():
@@ -321,7 +320,7 @@ def cmd_ingest_local(args: argparse.Namespace) -> None:
                 continue
 
             # Check if already exists
-            existing = next((s for s in registry.sources if s.path == record.path), None)
+            existing = next((s for s in registry.sources if same_file(s.path, record.path)), None)
             if existing:
                 if existing.hash_sha256 == record.hash_sha256:
                     skipped.append(filepath.name)
@@ -342,7 +341,7 @@ def cmd_ingest_local(args: argparse.Namespace) -> None:
         normalized_id = normalize_source_id(filepath.stem)
 
         # Check if this path already exists in registry
-        existing = next((s for s in registry.sources if s.path == str(filepath)), None)
+        existing = next((s for s in registry.sources if same_file(s.path, str(filepath))), None)
 
         if existing:
             if existing.hash_sha256 == file_hash:
@@ -884,6 +883,7 @@ def cmd_answer_diff(args: argparse.Namespace) -> None:
 def cmd_profile_show(args: argparse.Namespace) -> None:
     """Show the current skill profile."""
     from pathlib import Path
+
     from sourcelab.learning.skill_profile import load_profile
 
     profile = load_profile(user_id="local_user", project_root=Path.cwd())
@@ -904,6 +904,7 @@ def cmd_profile_show(args: argparse.Namespace) -> None:
 def cmd_profile_topic(args: argparse.Namespace) -> None:
     """Show mastery for a specific topic."""
     from pathlib import Path
+
     from sourcelab.learning.skill_profile import load_profile
 
     profile = load_profile(user_id="local_user", project_root=Path.cwd())
@@ -1117,7 +1118,10 @@ def _print_answer_compare_table(result: dict) -> None:
 
 def cmd_batch_answers(args: argparse.Namespace) -> None:
     """Compare learner answers for all runs in a batch."""
-    from sourcelab.comparison.answer_compare import answer_compare_to_markdown, compare_batch_answers
+    from sourcelab.comparison.answer_compare import (
+        answer_compare_to_markdown,
+        compare_batch_answers,
+    )
 
     try:
         result = compare_batch_answers(Path.cwd(), args.batch_id)
@@ -1181,7 +1185,6 @@ def cmd_index_build(args: argparse.Namespace) -> None:
     import json
     from datetime import datetime, timezone
 
-    from sourcelab.retrieval.index import PocketIndex
     from sourcelab.retrieval.schemas import IndexManifest
     from sourcelab.sources.registry import SourceRegistry
 
@@ -1282,11 +1285,10 @@ def cmd_index_clear(args: argparse.Namespace) -> None:
 def cmd_retrieval_eval(args: argparse.Namespace) -> None:
     """Run retrieval evaluation."""
     from sourcelab.retrieval.evaluation import (
-        load_eval_fixtures,
         evaluate_retrieval,
         format_evaluation_report,
+        load_eval_fixtures,
     )
-    from sourcelab.retrieval.index import PocketIndex
     from sourcelab.sources.registry import SourceRegistry
 
     registry = SourceRegistry.bootstrap_demo(Path.cwd())
@@ -1332,8 +1334,8 @@ def cmd_models_config(args: argparse.Namespace) -> None:
 
 def cmd_models_health(args: argparse.Namespace) -> None:
     """Check health of configured model backend."""
-    from sourcelab.models.config import get_model_config
     from sourcelab.models.backends import get_backend
+    from sourcelab.models.config import get_model_config
 
     config = get_model_config()
     backend = get_backend(
@@ -1582,7 +1584,7 @@ def cmd_local_demo(args: argparse.Namespace) -> None:
 
     # 1. Validate source pack
     try:
-        from sourcelab.sources.source_pack import validate_source_pack, install_source_pack
+        from sourcelab.sources.source_pack import install_source_pack, validate_source_pack
         pack_result = validate_source_pack(project_root, "pqc_v1")
         steps.append({"step": "validate_source_pack", "passed": pack_result["valid"], "details": pack_result})
         if not pack_result["valid"]:
@@ -2246,7 +2248,7 @@ def build_parser() -> argparse.ArgumentParser:
     # API subcommand
     api = sub.add_parser("api", help="Start the API server or inspect routes.")
     api.add_argument("--serve", action="store_true", default=False, help="Start the API server")
-    api.add_argument("--host", default="0.0.0.0", help="Host to bind to (default: 0.0.0.0)")
+    api.add_argument("--host", default="127.0.0.1", help="Host to bind to (default: 127.0.0.1)")
     api.add_argument("--port", type=int, default=8000, help="Port to bind to (default: 8000)")
     api.add_argument("--reload", action="store_true", default=True, help="Enable auto-reload (default: True)")
     api.add_argument("--no-reload", action="store_false", dest="reload", help="Disable auto-reload")

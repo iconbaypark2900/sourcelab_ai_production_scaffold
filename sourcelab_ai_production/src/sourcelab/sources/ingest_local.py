@@ -9,8 +9,6 @@ Instruction:
 
 from __future__ import annotations
 
-import hashlib
-from datetime import datetime, timezone
 from pathlib import Path
 
 from sourcelab.core.models import SourceRecord

@@ -11,6 +11,7 @@ Instruction:
 from __future__ import annotations
 
 import json
+import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +21,8 @@ from sourcelab.learning.schemas import (
     SkillProfileV2,
     WeaknessRecord,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def load_profile(user_id: str = "local_user", project_root: Path | None = None) -> SkillProfileV2:
@@ -33,8 +36,9 @@ def load_profile(user_id: str = "local_user", project_root: Path | None = None) 
         try:
             data = json.loads(profile_path.read_text(encoding="utf-8"))
             return SkillProfileV2.model_validate(data)
-        except Exception:
-            pass
+        except (OSError, ValueError) as error:
+            # Pydantic's ValidationError and JSONDecodeError are ValueErrors.
+            logger.warning("Ignoring unreadable skill profile %s: %s", profile_path, error)
 
     # Return default profile
     return SkillProfileV2(user_id=user_id)

@@ -27,7 +27,6 @@ from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.registry import SourceRegistry
 from sourcelab.sources.source_pack import install_source_pack
 
-
 DEMO_SOURCE_IDS = {"nist_pqc_notes", "rag_grounding_notes", "developer_tools_notes"}
 
 

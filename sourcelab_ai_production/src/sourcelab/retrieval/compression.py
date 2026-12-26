@@ -14,8 +14,6 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 
-from sourcelab.retrieval.schemas import CompressionReport
-
 
 def int8_quantize(matrix: np.ndarray) -> tuple[np.ndarray, float]:
     """Quantize fp32 vectors to int8 using one global scale."""
@@ -214,11 +212,11 @@ class CompressionAdapter(ABC):
         """Name of the compression method."""
 
     @abstractmethod
-    def quantize(self, matrix: np.ndarray) -> tuple[np.ndarray, "object"]:
+    def quantize(self, matrix: np.ndarray) -> tuple[np.ndarray, object]:
         """Quantize a matrix; return (compressed, state) for later dequantization."""
 
     @abstractmethod
-    def dequantize(self, compressed: np.ndarray, state: "object") -> np.ndarray:
+    def dequantize(self, compressed: np.ndarray, state: object) -> np.ndarray:
         """Reconstruct an approximate fp32 matrix from compressed + state."""
 
     def report(self, fp32_matrix: np.ndarray, compressed: np.ndarray) -> dict:

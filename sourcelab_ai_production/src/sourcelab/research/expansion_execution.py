@@ -12,12 +12,9 @@ from sourcelab.library.collectors.pubmed import collect_pubmed
 from sourcelab.library.dedupe import dedupe_library
 from sourcelab.library.expansion import maybe_write_source_expansion_suggestions
 from sourcelab.library.io import load_model, utc_now
-from sourcelab.library.schemas import SourceExpansionSuggestions
-from sourcelab.research.schemas import LibraryExpansionPlan, ResearchPlan
-from sourcelab.ui.run_loader import summarize_run
 from sourcelab.library.normalize import normalize_library
 from sourcelab.library.quality import quality_library
-from sourcelab.library.schemas import LibraryBuildReport
+from sourcelab.library.schemas import LibraryBuildReport, SourceExpansionSuggestions
 from sourcelab.research.library_expansion_plan import (
     _example_command,
     build_library_expansion_plan,
@@ -34,7 +31,9 @@ from sourcelab.research.schemas import (
     ExpansionExecutionMode,
     LibraryExpansionExecution,
     LibraryExpansionPlan,
+    ResearchPlan,
 )
+from sourcelab.ui.run_loader import summarize_run
 
 SUPPORTED_COLLECTORS = frozenset({"local_docs", "arxiv", "pubmed", "nvd"})
 

@@ -16,8 +16,8 @@ import numpy as np
 
 # Re-export from embedding_backends for backward compatibility
 from sourcelab.retrieval.embedding_backends import (  # noqa: F401
-    HashEmbeddingBackend,
     BaseEmbeddingBackend,
+    HashEmbeddingBackend,
     get_embedding_backend,
 )
 

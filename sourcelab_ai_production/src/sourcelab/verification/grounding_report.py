@@ -17,7 +17,6 @@ from sourcelab.verification.schemas import (
     ClaimVerificationResult,
     ConflictRecord,
     HumanReviewItem,
-    Severity,
     SupportStatus,
     TrustTier,
     TrustTierBreakdown,
@@ -86,13 +85,9 @@ def _compute_summary(
     high_risk_unsupported = citation_resolution.unsupported_high_risk
 
     # Determine release gate status
-    if high_risk_unsupported > 0:
+    if high_risk_unsupported > 0 or citation_resolution.resolution_rate < 0.3:
         release_gate_status = "FAIL"
-    elif citation_resolution.resolution_rate < 0.3:
-        release_gate_status = "FAIL"
-    elif len(conflicts) > 0:
-        release_gate_status = "REVIEW"
-    elif len(human_review_items) > 0:
+    elif len(conflicts) > 0 or len(human_review_items) > 0:
         release_gate_status = "REVIEW"
     else:
         release_gate_status = "PASS"

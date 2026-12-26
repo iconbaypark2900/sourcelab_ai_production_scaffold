@@ -10,6 +10,7 @@ import pytest
 
 try:
     from fastapi.testclient import TestClient
+
     from sourcelab.api.main import app
     HAS_FASTAPI = True
 except ImportError:
@@ -222,8 +223,10 @@ def test_submit_answer(client):
 
 
 def test_submit_answer_resolves_latest_and_exposes_metrics(client):
-    """`latest` resolves to a concrete run id and the response carries the
-    transparent v1.0.2 learning metrics the UI renders."""
+    """Check that `latest` resolves to a run id and the metrics are exposed.
+
+    They are the transparent v1.0.2 learning metrics the UI renders.
+    """
     latest = client.get("/runs/latest").json()
     run_id = latest.get("run_id")
     if not run_id:

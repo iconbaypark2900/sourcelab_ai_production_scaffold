@@ -5,24 +5,25 @@ from __future__ import annotations
 import json
 import time
 import urllib.request
-import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
+
+from defusedxml.ElementTree import fromstring
 
 from sourcelab.library.io import save_json, sha256_text, utc_now
 from sourcelab.library.paths import ensure_library_layout, library_root
 from sourcelab.library.schemas import LibraryBuildReport, RawSourceRecord
 from sourcelab.sources.registry import normalize_source_id
 
-ESEARCH_URL = "https://eutils.ncbi.n.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+ESEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 EFETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 DEFAULT_DELAY_SECONDS = 0.5
 
 
 def _parse_pubmed_xml(xml_text: str) -> list[dict]:
-    root = ET.fromstring(xml_text)
+    root = fromstring(xml_text)
     articles = []
     for article in root.findall(".//PubmedArticle"):
         pmid_el = article.find(".//PMID")

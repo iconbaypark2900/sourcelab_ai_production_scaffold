@@ -12,35 +12,33 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from unittest.mock import MagicMock, patch
 
 import pytest
 
-from sourcelab.sources.source_pack import (
-    list_source_packs,
-    load_source_pack_manifest,
-    install_source_pack,
-    validate_source_pack,
-    source_pack_status,
-)
-from sourcelab.evals.schemas import (
-    RetrievalGoldCase,
-    ClaimGoldCase,
-    AnswerGoldCase,
-    LessonGoldCase,
-    GoldenEvalReport,
-    GoldenEvalSummary,
-    GoldenEvalFailure,
-)
-from sourcelab.evals.retrieval_gold import load_retrieval_gold_cases, run_retrieval_gold_eval
-from sourcelab.evals.claim_gold import load_claim_gold_cases, run_claim_gold_eval
 from sourcelab.evals.answer_gold import load_answer_gold_cases, run_answer_gold_eval
+from sourcelab.evals.claim_gold import load_claim_gold_cases, run_claim_gold_eval
 from sourcelab.evals.lesson_gold import load_lesson_gold_cases, run_lesson_gold_eval
+from sourcelab.evals.retrieval_gold import load_retrieval_gold_cases, run_retrieval_gold_eval
 from sourcelab.evals.runner import (
-    run_golden_evals,
     summarize_golden_eval_reports,
     write_golden_eval_report,
     write_golden_eval_summary,
+)
+from sourcelab.evals.schemas import (
+    AnswerGoldCase,
+    ClaimGoldCase,
+    GoldenEvalFailure,
+    GoldenEvalReport,
+    GoldenEvalSummary,
+    LessonGoldCase,
+    RetrievalGoldCase,
+)
+from sourcelab.sources.source_pack import (
+    install_source_pack,
+    list_source_packs,
+    load_source_pack_manifest,
+    source_pack_status,
+    validate_source_pack,
 )
 
 
@@ -421,32 +419,36 @@ class TestCLIBackend:
     """Test CLI backend functions."""
 
     def test_cmd_source_pack_list(self, project_root):
-        from sourcelab.cli import cmd_source_pack_list
         import argparse
+
+        from sourcelab.cli import cmd_source_pack_list
 
         args = argparse.Namespace()
         # Should not raise
         cmd_source_pack_list(args)
 
     def test_cmd_source_pack_validate(self, project_root):
-        from sourcelab.cli import cmd_source_pack_validate
         import argparse
+
+        from sourcelab.cli import cmd_source_pack_validate
 
         args = argparse.Namespace(pack_name="pqc_v1")
         # Should not raise
         cmd_source_pack_validate(args)
 
     def test_cmd_source_pack_install(self, project_root):
-        from sourcelab.cli import cmd_source_pack_install
         import argparse
+
+        from sourcelab.cli import cmd_source_pack_install
 
         args = argparse.Namespace(pack_name="pqc_v1")
         # Should not raise
         cmd_source_pack_install(args)
 
     def test_cmd_source_pack_status(self, project_root):
-        from sourcelab.cli import cmd_source_pack_status
         import argparse
+
+        from sourcelab.cli import cmd_source_pack_status
 
         args = argparse.Namespace(pack_name="pqc_v1")
         # Should not raise

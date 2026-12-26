@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from sourcelab.core.models import SourceRecord
 
-
 TRUST_WEIGHTS = {"A": 1.00, "B": 0.85, "C": 0.65, "D": 0.45, "E": 0.25}
 
 

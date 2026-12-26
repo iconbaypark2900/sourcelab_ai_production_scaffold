@@ -7,9 +7,12 @@ from pathlib import Path
 from sourcelab.library.io import load_model
 from sourcelab.research.expansion_execution import write_library_expansion_execution
 from sourcelab.research.gap_closure import write_gap_closure_report
-from sourcelab.research.schemas import GapClosureOrchestrationReport, GapClosureOrchestrationStep, ResearchPlan
+from sourcelab.research.schemas import (
+    GapClosureOrchestrationReport,
+    GapClosureOrchestrationStep,
+    ResearchPlan,
+)
 from sourcelab.research.source_promotion import write_source_promotion_report
-
 
 DESTRUCTIVE_STEP_IDS = frozenset(
     {

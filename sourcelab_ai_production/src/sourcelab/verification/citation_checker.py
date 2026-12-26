@@ -12,10 +12,9 @@ from sourcelab.core.models import ClaimRecord
 from sourcelab.verification.schemas import (
     CitationResolutionResult,
     ClaimVerificationResult,
-    SupportStatus,
     Severity,
+    SupportStatus,
 )
-
 
 # Minimum citation resolution rate for release gate
 # Lowered to 0.3 for demo compatibility - production should use 0.8

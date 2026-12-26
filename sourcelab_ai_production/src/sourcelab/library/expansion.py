@@ -8,7 +8,6 @@ from pathlib import Path
 from sourcelab.library.io import save_model, utc_now
 from sourcelab.library.schemas import SourceExpansionSuggestion, SourceExpansionSuggestions
 
-
 THIN_RETRIEVAL_THRESHOLD = 2
 THIN_GROUNDING_THRESHOLD = 0.35
 

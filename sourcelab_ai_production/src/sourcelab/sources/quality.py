@@ -11,8 +11,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from sourcelab.core.models import SourceRecord
-from sourcelab.sources.schemas import SourceQualityReport
 from sourcelab.sources.freshness import check_source_freshness
+from sourcelab.sources.schemas import SourceQualityReport
 
 
 def generate_quality_report(

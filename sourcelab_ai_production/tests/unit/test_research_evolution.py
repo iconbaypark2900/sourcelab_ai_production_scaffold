@@ -14,7 +14,12 @@ from sourcelab.research.evolution import (
 from sourcelab.research.genericness import build_genericness_report
 from sourcelab.research.library_expansion_plan import build_library_expansion_plan
 from sourcelab.research.planner import build_research_plan
-from sourcelab.research.schemas import GenericnessReport, ResearchPlan, RetrievalStrategy, SourceCoverageReport, TopicProfile
+from sourcelab.research.schemas import (
+    GenericnessReport,
+    RetrievalStrategy,
+    SourceCoverageReport,
+    TopicProfile,
+)
 from sourcelab.research.source_coverage import build_source_coverage_report
 from sourcelab.research.topic_profile import apply_topic_profile_update, build_topic_profile_update
 
@@ -231,4 +236,4 @@ def test_three_topics_differ_not_same_pattern():
         )
         genericness_scores.append(report.genericness_score)
 
-    assert len(set(round(s, 2) for s in genericness_scores)) >= 2
+    assert len({round(s, 2) for s in genericness_scores}) >= 2

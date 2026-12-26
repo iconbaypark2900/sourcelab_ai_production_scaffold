@@ -13,11 +13,9 @@ import uuid
 
 from sourcelab.verification.schemas import (
     AtomicClaim,
-    ClaimType,
     ConflictRecord,
     Severity,
 )
-
 
 # Patterns that indicate negation or opposition
 NEGATION_PATTERNS = [

@@ -18,7 +18,8 @@ class APIConfig:
     """API configuration with sensible defaults."""
 
     # Server settings
-    host: str = "0.0.0.0"
+    # This machine only: the API has no login. Set SOURCELAB_API_HOST to open it.
+    host: str = "127.0.0.1"
     port: int = 8000
     reload: bool = True
     workers: int = 1
@@ -38,10 +39,10 @@ class APIConfig:
     api_version: str = "v1"
 
     @classmethod
-    def from_env(cls) -> "APIConfig":
+    def from_env(cls) -> APIConfig:
         """Load configuration from environment variables."""
         return cls(
-            host=os.getenv("SOURCELAB_API_HOST", "0.0.0.0"),
+            host=os.getenv("SOURCELAB_API_HOST", "127.0.0.1"),
             port=int(os.getenv("SOURCELAB_API_PORT", "8000")),
             reload=os.getenv("SOURCELAB_API_RELOAD", "true").lower() == "true",
             workers=int(os.getenv("SOURCELAB_API_WORKERS", "1")),

@@ -8,22 +8,19 @@ Instruction:
 
 from __future__ import annotations
 
-from typing import Any
-
 from sourcelab.core.models import ClaimRecord, SearchResult
 from sourcelab.generation.schemas import GeneratedLessonPackage
 from sourcelab.verification.claim_extractor import extract_all_atomic_claims
-from sourcelab.verification.evidence_matcher import match_all_claims, get_best_match
+from sourcelab.verification.evidence_matcher import match_all_claims
 from sourcelab.verification.llm_entailment import LLMEntailmentScorer
 from sourcelab.verification.schemas import (
     AtomicClaim,
-    ClaimVerificationResult,
     ClaimType,
+    ClaimVerificationResult,
     EvidenceMatch,
     Severity,
     SupportStatus,
 )
-
 
 # Threshold for determining support status
 STRONG_SUPPORT_THRESHOLD = 0.5

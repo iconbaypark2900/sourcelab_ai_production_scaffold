@@ -6,9 +6,7 @@ import re
 from pathlib import Path
 
 from sourcelab.library.io import utc_now
-from sourcelab.research.slugs import topic_slug
 from sourcelab.research.schemas import ResearchPlan, ResearchSubtopic
-
 
 PACK_PLAN_TEMPLATES: dict[str, dict] = {
     "agentic_engineering_v1": {
@@ -234,7 +232,7 @@ def render_research_plan_markdown(plan: ResearchPlan) -> str:
         lines.append(f"- {note}")
     if plan.profile_context_used:
         lines.extend(["", "## Adaptive profile context", ""])
-        lines.append(f"- Profile context used: **yes**")
+        lines.append("- Profile context used: **yes**")
         if plan.follow_up_focus:
             lines.append(f"- Follow-up focus: {', '.join(plan.follow_up_focus)}")
         if plan.profile_weak_concepts:

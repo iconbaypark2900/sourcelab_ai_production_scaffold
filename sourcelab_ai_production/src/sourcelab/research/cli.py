@@ -9,8 +9,8 @@ from pathlib import Path
 
 from sourcelab.library.expansion import maybe_write_source_expansion_suggestions
 from sourcelab.library.io import load_model
+from sourcelab.library.schemas import SourceExpansionSuggestions
 from sourcelab.research import plan_research
-
 from sourcelab.research.evolution import (
     write_lesson_evolution_report,
 )
@@ -23,19 +23,17 @@ from sourcelab.research.library_expansion_plan import (
     build_library_expansion_plan,
     maybe_write_library_expansion_plan,
 )
-from sourcelab.research.slugs import topic_slug
-from sourcelab.research.source_promotion import write_source_promotion_report
-from sourcelab.library.schemas import SourceExpansionSuggestions
 from sourcelab.research.schemas import (
     GapClosureReport,
-    GenericnessReport,
     LessonEvolutionReport,
     LibraryExpansionPlan,
     ResearchPlan,
     RetrievalStrategy,
     SourceCoverageReport,
 )
+from sourcelab.research.slugs import topic_slug
 from sourcelab.research.source_coverage import build_source_coverage_report
+from sourcelab.research.source_promotion import write_source_promotion_report
 from sourcelab.research.topic_profile import load_topic_profile
 from sourcelab.ui.run_loader import get_latest_run, list_runs, summarize_run
 

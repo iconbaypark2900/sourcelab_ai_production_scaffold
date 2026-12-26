@@ -169,7 +169,7 @@ class ReciprocalRankFusionReranker(BaseReranker):
             rrf_scores.append(1.0 / (self.k + rank + 1))
 
         reranked: list[SearchResult] = []
-        for result, rrf in zip(ordered, rrf_scores):
+        for result, rrf in zip(ordered, rrf_scores, strict=True):
             reranked.append(
                 SearchResult(
                     chunk_id=result.chunk_id,
@@ -210,7 +210,7 @@ class ReciprocalRankFusionReranker(BaseReranker):
                 fused[idx] += 1.0 / (self.k + rank + 1)
 
         reranked: list[SearchResult] = []
-        for result, fused_score in zip(results, fused):
+        for result, fused_score in zip(results, fused, strict=True):
             reranked.append(
                 SearchResult(
                     chunk_id=result.chunk_id,

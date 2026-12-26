@@ -28,28 +28,27 @@ from sourcelab.generation.lesson_generator import SourceGroundedLessonGenerator
 from sourcelab.generation.rubric_generator import RubricGenerator
 from sourcelab.harness.proof_bundle import ProofBundle
 from sourcelab.harness.runner import HarnessRunner
+from sourcelab.learning.answer_history import write_answer_attempt
 from sourcelab.learning.answer_scorer import AnswerScorer
-from sourcelab.learning.source_grounding import check_source_grounding
+from sourcelab.learning.mastery import update_mastery
+from sourcelab.learning.next_task_selector import NextTaskSelector
+from sourcelab.learning.report import generate_learning_report, write_learning_artifacts
+from sourcelab.learning.schemas import AnswerSubmission
 from sourcelab.learning.skill_profile import (
     load_profile,
     save_profile,
     update_from_answer_review,
 )
-from sourcelab.learning.mastery import update_mastery
-from sourcelab.learning.next_task_selector import NextTaskSelector
-from sourcelab.learning.report import generate_learning_report, write_learning_artifacts
-from sourcelab.learning.answer_history import write_answer_attempt
-from sourcelab.learning.schemas import AnswerSubmission
+from sourcelab.learning.source_grounding import check_source_grounding
 from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.registry import SourceRegistry
-from sourcelab.verification.claim_verifier import ClaimVerifier
-from sourcelab.verification.claim_extractor import extract_all_atomic_claims
 from sourcelab.verification.citation_checker import compute_citation_resolution
+from sourcelab.verification.claim_extractor import extract_all_atomic_claims
+from sourcelab.verification.claim_verifier import ClaimVerifier
 from sourcelab.verification.conflict_detector import detect_all_conflicts
 from sourcelab.verification.evidence_matcher import match_all_claims
 from sourcelab.verification.grounding_report import (
     generate_verification_report,
-    generate_grounding_report_markdown,
     write_grounding_report,
 )
 from sourcelab.verification.human_review import build_human_review_queue, write_review_queue
@@ -174,7 +173,7 @@ def _run_verification_v2(
     # 2. Match claims to source chunks
     evidence_map = match_all_claims(atomic_claims, search_results)
     evidence_list = []
-    for claim_id, matches in evidence_map.items():
+    for _claim_id, matches in evidence_map.items():
         for match in matches:
             evidence_list.append(match.model_dump())
     proof.write_json("evidence_matches.json", evidence_list)
@@ -232,7 +231,6 @@ def _run_verification_v2(
 
 def run_demo_pipeline(topic: str, project_root: Path, model_router: ModelRouter | None = None, source_pack: str | None = None) -> dict:
     """Run a full local source-grounded learning flow."""
-
     run_id = allocate_run_id(project_root)
     run_dir = project_root / "artifacts" / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -248,8 +246,8 @@ def run_demo_pipeline(topic: str, project_root: Path, model_router: ModelRouter 
     proof.write_json("source_registry_snapshot.json", [s.model_dump(mode="json") for s in filtered_sources])
 
     # 1a. Source quality and freshness reports
-    from sourcelab.sources.quality import generate_quality_report, format_quality_report
     from sourcelab.sources.freshness import check_all_sources_freshness, format_freshness_report
+    from sourcelab.sources.quality import format_quality_report, generate_quality_report
 
     quality_report = generate_quality_report(registry.sources)
     proof.write_json("source_quality_report.json", format_quality_report(quality_report))
@@ -542,8 +540,8 @@ def run_lesson_create(
     proof.write_json("source_registry_snapshot.json", [s.model_dump(mode="json") for s in filtered_sources])
 
     # 1a. Source quality and freshness reports
-    from sourcelab.sources.quality import generate_quality_report, format_quality_report
     from sourcelab.sources.freshness import check_all_sources_freshness, format_freshness_report
+    from sourcelab.sources.quality import format_quality_report, generate_quality_report
 
     quality_report = generate_quality_report(registry.sources)
     proof.write_json("source_quality_report.json", format_quality_report(quality_report))

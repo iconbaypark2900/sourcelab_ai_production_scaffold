@@ -8,7 +8,12 @@ from pathlib import Path
 from sourcelab.library.chunking import chunk_source_card
 from sourcelab.library.io import load_model, save_model, utc_now
 from sourcelab.library.paths import ensure_library_layout, library_root
-from sourcelab.library.schemas import LibraryBuildReport, LibraryManifest, RawSourceRecord, SourceCard
+from sourcelab.library.schemas import (
+    LibraryBuildReport,
+    LibraryManifest,
+    RawSourceRecord,
+    SourceCard,
+)
 
 
 def _trust_tier_for_origin(origin: str) -> str:

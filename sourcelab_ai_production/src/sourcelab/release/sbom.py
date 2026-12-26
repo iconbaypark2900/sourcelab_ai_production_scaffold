@@ -10,6 +10,7 @@ from pathlib import Path
 
 from sourcelab.release.artifact_names import SBOM_FILENAME
 from sourcelab.version import __version__
+
 PROJECT_DIST_NAME = "sourcelab-ai"
 
 

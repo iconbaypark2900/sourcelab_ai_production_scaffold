@@ -16,7 +16,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-
 DEFAULT_MIN_PASS_RATE: float = 0.8
 DEFAULT_MIN_CASES: int = 1
 

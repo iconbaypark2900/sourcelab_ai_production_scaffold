@@ -4,15 +4,22 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
 from contextlib import redirect_stdout
 from pathlib import Path
 
 import pytest
 
-from sourcelab.cli import build_parser, cmd_evals_run, cmd_release_sign, cmd_release_verify_signature
-from sourcelab.cli import cmd_release_publish, cmd_source_pack_doctor
+from sourcelab.cli import (
+    build_parser,
+    cmd_evals_run,
+    cmd_release_publish,
+    cmd_release_sign,
+    cmd_release_verify_signature,
+    cmd_source_pack_doctor,
+)
 from sourcelab.doctor import run_doctor
-from sourcelab.evals.runner import list_runnable_source_packs, run_all_packs_evals
+from sourcelab.evals.runner import list_runnable_source_packs, run_all_packs_evals, run_golden_evals
 from sourcelab.harness.release_gate import verify_release
 from sourcelab.release.attest import write_release_attestation
 from sourcelab.release.bundle import build_release_bundle
@@ -21,8 +28,8 @@ from sourcelab.release.publish import PUBLISH_PLAN_FILENAME, write_publish_plan
 from sourcelab.release.signing import (
     SIGNATURE_PLAN_FILENAME,
     VERIFICATION_FILENAME,
-    write_signature_plan,
     verify_release_signature,
+    write_signature_plan,
 )
 from sourcelab.sources.source_pack import doctor_source_pack, validate_source_pack
 
@@ -161,19 +168,34 @@ class TestFreezeCheck:
         assert "freeze_requirements.sh --check" in content
 
 
+@pytest.fixture(scope="module")
+def evaluated_project(tmp_path_factory) -> Path:
+    """A copy of the project's data with golden evals run on two packs.
+
+    The doctor asks for an eval summary. These tests used to find one only when
+    an earlier run had left it in artifacts/, so they failed on a fresh clone.
+    """
+    root = tmp_path_factory.mktemp("project")
+    shutil.copytree(Path.cwd() / "data", root / "data")
+    for pack in ("pqc_v1", "ai_safety_v1"):
+        run_golden_evals(project_root=root, pack_name=pack)
+    return root
+
+
 class TestSourcePackDoctor:
-    def test_pqc_v1_doctor_passes(self):
-        result = doctor_source_pack(Path.cwd(), "pqc_v1")
+    def test_pqc_v1_doctor_passes(self, evaluated_project):
+        result = doctor_source_pack(evaluated_project, "pqc_v1")
         assert result["valid"] is True
         assert result["strict"] is True
 
-    def test_ai_safety_v1_doctor_passes(self):
-        result = doctor_source_pack(Path.cwd(), "ai_safety_v1")
+    def test_ai_safety_v1_doctor_passes(self, evaluated_project):
+        result = doctor_source_pack(evaluated_project, "ai_safety_v1")
         assert result["valid"] is True
         assert result["source_count"] == 5
         assert result["eval_count"] == 4
 
-    def test_doctor_cli(self):
+    def test_doctor_cli(self, evaluated_project, monkeypatch):
+        monkeypatch.chdir(evaluated_project)
         args = build_parser().parse_args(["source-pack", "doctor", "ai_safety_v1"])
         data = _run_json_cmd(cmd_source_pack_doctor, args)
         assert data["valid"] is True

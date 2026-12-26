@@ -126,10 +126,9 @@ class SourceRepository:
         return psycopg.connect(_get_database_url())
 
     def _save_postgres(self, source: dict[str, Any]) -> None:
-        with self._get_conn() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    """
+        with self._get_conn() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
                     INSERT INTO sources (source_id, title, publisher, source_type,
                         trust_tier, url, local_path, hash_sha256, status, metadata)
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
@@ -138,49 +137,46 @@ class SourceRepository:
                         status = EXCLUDED.status,
                         updated_at = now()
                     """,
-                    (
-                        source.get("source_id", ""),
-                        source.get("title", ""),
-                        source.get("publisher", ""),
-                        source.get("source_type", ""),
-                        source.get("trust_tier", "C"),
-                        source.get("url"),
-                        source.get("path"),
-                        source.get("hash_sha256"),
-                        source.get("status", "pending"),
-                        json.dumps(source.get("metadata", {})),
-                    ),
-                )
+                (
+                    source.get("source_id", ""),
+                    source.get("title", ""),
+                    source.get("publisher", ""),
+                    source.get("source_type", ""),
+                    source.get("trust_tier", "C"),
+                    source.get("url"),
+                    source.get("path"),
+                    source.get("hash_sha256"),
+                    source.get("status", "pending"),
+                    json.dumps(source.get("metadata", {})),
+                ),
+            )
 
     def _get_postgres(self, source_id: str) -> dict[str, Any] | None:
-        with self._get_conn() as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT * FROM sources WHERE source_id = %s", (source_id,))
-                row = cur.fetchone()
-                if not row:
-                    return None
-                cols = [desc[0] for desc in cur.description]
-                return dict(zip(cols, row))
+        with self._get_conn() as conn, conn.cursor() as cur:
+            cur.execute("SELECT * FROM sources WHERE source_id = %s", (source_id,))
+            row = cur.fetchone()
+            if not row:
+                return None
+            cols = [desc[0] for desc in cur.description]
+            return dict(zip(cols, row, strict=True))
 
     def _list_postgres(self, status: str | None = None) -> list[dict[str, Any]]:
-        with self._get_conn() as conn:
-            with conn.cursor() as cur:
-                if status:
-                    cur.execute("SELECT * FROM sources WHERE status = %s", (status,))
-                else:
-                    cur.execute("SELECT * FROM sources")
-                rows = cur.fetchall()
-                cols = [desc[0] for desc in cur.description]
-                return [dict(zip(cols, row)) for row in rows]
+        with self._get_conn() as conn, conn.cursor() as cur:
+            if status:
+                cur.execute("SELECT * FROM sources WHERE status = %s", (status,))
+            else:
+                cur.execute("SELECT * FROM sources")
+            rows = cur.fetchall()
+            cols = [desc[0] for desc in cur.description]
+            return [dict(zip(cols, row, strict=True)) for row in rows]
 
     def _update_status_postgres(self, source_id: str, status: str) -> bool:
-        with self._get_conn() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    "UPDATE sources SET status = %s, updated_at = now() WHERE source_id = %s",
-                    (status, source_id),
-                )
-                return cur.rowcount > 0
+        with self._get_conn() as conn, conn.cursor() as cur:
+            cur.execute(
+                "UPDATE sources SET status = %s, updated_at = now() WHERE source_id = %s",
+                (status, source_id),
+            )
+            return cur.rowcount > 0
 
 
 class SkillProfileRepository:
@@ -255,10 +251,9 @@ class SkillProfileRepository:
         return psycopg.connect(_get_database_url())
 
     def _save_postgres(self, profile: dict[str, Any]) -> None:
-        with self._get_conn() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    """
+        with self._get_conn() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
                     INSERT INTO skill_profiles (profile_id, topic, mastery,
                         criterion_mastery, strengths, weaknesses,
                         source_grounding_history, preferred_next_difficulty,
@@ -272,34 +267,32 @@ class SkillProfileRepository:
                         source_grounding_history = EXCLUDED.source_grounding_history,
                         updated_at = now()
                     """,
-                    (
-                        profile.get("user_id", "local_user"),
-                        profile.get("topic"),
-                        json.dumps(profile.get("mastery", {})),
-                        json.dumps(profile.get("criterion_mastery", {})),
-                        json.dumps(profile.get("strengths", [])),
-                        json.dumps(profile.get("weaknesses", [])),
-                        json.dumps(profile.get("source_grounding_history", [])),
-                        profile.get("preferred_next_difficulty", 3),
-                        profile.get("preferred_guidance_level", 2),
-                        profile.get("last_practiced"),
-                    ),
-                )
+                (
+                    profile.get("user_id", "local_user"),
+                    profile.get("topic"),
+                    json.dumps(profile.get("mastery", {})),
+                    json.dumps(profile.get("criterion_mastery", {})),
+                    json.dumps(profile.get("strengths", [])),
+                    json.dumps(profile.get("weaknesses", [])),
+                    json.dumps(profile.get("source_grounding_history", [])),
+                    profile.get("preferred_next_difficulty", 3),
+                    profile.get("preferred_guidance_level", 2),
+                    profile.get("last_practiced"),
+                ),
+            )
 
     def _get_postgres(self, profile_id: str) -> dict[str, Any] | None:
-        with self._get_conn() as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT * FROM skill_profiles WHERE profile_id = %s", (profile_id,))
-                row = cur.fetchone()
-                if not row:
-                    return None
-                cols = [desc[0] for desc in cur.description]
-                return dict(zip(cols, row))
+        with self._get_conn() as conn, conn.cursor() as cur:
+            cur.execute("SELECT * FROM skill_profiles WHERE profile_id = %s", (profile_id,))
+            row = cur.fetchone()
+            if not row:
+                return None
+            cols = [desc[0] for desc in cur.description]
+            return dict(zip(cols, row, strict=True))
 
     def _list_postgres(self) -> list[dict[str, Any]]:
-        with self._get_conn() as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT * FROM skill_profiles")
-                rows = cur.fetchall()
-                cols = [desc[0] for desc in cur.description]
-                return [dict(zip(cols, row)) for row in rows]
+        with self._get_conn() as conn, conn.cursor() as cur:
+            cur.execute("SELECT * FROM skill_profiles")
+            rows = cur.fetchall()
+            cols = [desc[0] for desc in cur.description]
+            return [dict(zip(cols, row, strict=True)) for row in rows]

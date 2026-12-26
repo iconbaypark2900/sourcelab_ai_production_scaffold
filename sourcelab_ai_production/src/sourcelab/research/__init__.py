@@ -6,12 +6,13 @@ from pathlib import Path
 
 from sourcelab.core.models import SearchResult
 from sourcelab.generation.schemas import GeneratedLessonPackage
-from sourcelab.sources.registry import SourceRegistry
 from sourcelab.harness.proof_bundle import ProofBundle
 from sourcelab.library.expansion import maybe_write_source_expansion_suggestions
 from sourcelab.library.io import save_model
 from sourcelab.research.evidence_bound_lesson import build_evidence_bound_lesson_plan
+from sourcelab.research.evolution import write_lesson_evolution_report
 from sourcelab.research.genericness import build_genericness_report
+from sourcelab.research.library_expansion_plan import maybe_write_library_expansion_plan
 from sourcelab.research.planner import build_research_plan, render_research_plan_markdown
 from sourcelab.research.retrieval_strategy import (
     build_retrieval_strategy,
@@ -26,10 +27,12 @@ from sourcelab.research.schemas import (
     SourceCoverageReport,
     TopicProfileUpdate,
 )
-from sourcelab.research.source_coverage import build_source_coverage_report, render_coverage_markdown
-from sourcelab.research.evolution import write_lesson_evolution_report
-from sourcelab.research.library_expansion_plan import maybe_write_library_expansion_plan
+from sourcelab.research.source_coverage import (
+    build_source_coverage_report,
+    render_coverage_markdown,
+)
 from sourcelab.research.topic_profile import build_topic_profile_update
+from sourcelab.sources.registry import SourceRegistry
 
 
 def plan_research(

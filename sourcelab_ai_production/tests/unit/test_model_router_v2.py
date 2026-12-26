@@ -15,12 +15,10 @@ import json
 import os
 import tempfile
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
-import pytest
-
+from sourcelab.generation.model_router import ModelRouter
 from sourcelab.models.backends import (
-    BaseModelBackend,
     DeterministicBackend,
     OllamaBackend,
     OpenAICompatibleBackend,
@@ -29,17 +27,14 @@ from sourcelab.models.backends import (
 from sourcelab.models.config import get_model_config
 from sourcelab.models.prompts import PromptTemplates
 from sourcelab.models.schemas import (
-    ModelBackendInfo,
     ModelCallTrace,
     ModelCallTraceLog,
-    ModelHealthCheck,
     ModelRequest,
     ModelResponse,
     ModelRouterConfig,
     PromptRenderResult,
     PromptTemplate,
 )
-from sourcelab.generation.model_router import ModelRouter
 
 
 class TestModelSchemas:
@@ -389,7 +384,11 @@ class TestArtifactInventory:
     """Test model_call_trace.json in artifact inventory."""
 
     def test_model_call_trace_in_artifacts(self):
-        from sourcelab.harness.artifact_inventory import ARTIFACT_ORDER, OPTIONAL_ARTIFACTS, SCHEMA_MAP
+        from sourcelab.harness.artifact_inventory import (
+            ARTIFACT_ORDER,
+            OPTIONAL_ARTIFACTS,
+            SCHEMA_MAP,
+        )
 
         assert "model_call_trace.json" in ARTIFACT_ORDER
         assert "model_call_trace.json" in OPTIONAL_ARTIFACTS
@@ -431,7 +430,7 @@ class TestPipelineIntegration:
 
         # Verify no model router was used in the trace
         run_dir = Path(result["run_dir"])
-        trace_path = run_dir / "model_call_trace.json"
+        run_dir / "model_call_trace.json"
         # File may exist from a previous run, but generation_trace should show deterministic_local
         gen_trace_path = run_dir / "generation_trace.json"
         if gen_trace_path.exists():

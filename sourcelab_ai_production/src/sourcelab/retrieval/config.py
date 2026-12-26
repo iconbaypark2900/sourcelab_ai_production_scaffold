@@ -64,7 +64,7 @@ class RetrievalConfig(BaseModel):
     chunking_overlap_tokens: int = 64
 
     @model_validator(mode="after")
-    def _validate_reranker(self) -> "RetrievalConfig":
+    def _validate_reranker(self) -> RetrievalConfig:
         # Lazy import to avoid circular dependency at module load time.
         from sourcelab.retrieval.reranker import _RERANKERS
 
@@ -76,7 +76,7 @@ class RetrievalConfig(BaseModel):
         return self
 
     @model_validator(mode="after")
-    def _validate_chunking(self) -> "RetrievalConfig":
+    def _validate_chunking(self) -> RetrievalConfig:
         from sourcelab.retrieval.chunking import CHUNKING_STRATEGIES
 
         if self.chunking_strategy not in CHUNKING_STRATEGIES:
@@ -92,12 +92,12 @@ class RetrievalConfig(BaseModel):
         return self
 
     @classmethod
-    def demo(cls) -> "RetrievalConfig":
+    def demo(cls) -> RetrievalConfig:
         """Default configuration for demos."""
         return cls()
 
     @classmethod
-    def testing(cls) -> "RetrievalConfig":
+    def testing(cls) -> RetrievalConfig:
         """Configuration for tests (smaller dimensions)."""
         return cls(
             embedding_dim=64,
@@ -105,7 +105,7 @@ class RetrievalConfig(BaseModel):
         )
 
     @classmethod
-    def production(cls) -> "RetrievalConfig":
+    def production(cls) -> RetrievalConfig:
         """Configuration for production use."""
         return cls(
             embedding_backend="sentence_transformers",

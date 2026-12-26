@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from sourcelab.generation.schemas import GeneratedLessonPackage
 from sourcelab.library.io import utc_now
 from sourcelab.research.schemas import (
     CoverageByOrigin,
@@ -11,8 +12,6 @@ from sourcelab.research.schemas import (
     SourceCoverageReport,
     WeakLabel,
 )
-from sourcelab.generation.schemas import GeneratedLessonPackage
-
 
 THIN_RETRIEVAL_THRESHOLD = 2
 THIN_COVERAGE_THRESHOLD = 0.45

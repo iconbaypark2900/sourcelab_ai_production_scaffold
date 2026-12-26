@@ -8,10 +8,9 @@ from pathlib import Path
 from typing import Any
 
 from sourcelab.api.services import create_lesson
-from sourcelab.comparison.run_compare import compare_runs
-from sourcelab.comparison.schemas import RunComparisonResult
 from sourcelab.comparison.answer_compare import answer_compare_to_markdown, compare_run_answers
-from sourcelab.comparison.schemas import AnswerCompareResult
+from sourcelab.comparison.run_compare import compare_runs
+from sourcelab.comparison.schemas import AnswerCompareResult, RunComparisonResult
 from sourcelab.ui.run_loader import summarize_run
 
 BATCH_VERSION = "v2.3"

@@ -80,15 +80,15 @@ class ModelRouter:
 
         response = self.backend.generate(request)
 
-        if response.raw_error or not response.text:
-            if self.config.fallback == "deterministic":
-                response.deterministic_fallback_used = True
-                response.warnings.append(
-                    f"Fallback to deterministic: {response.raw_error or 'empty response'}"
-                )
-                fallback = self._deterministic_call(request)
-                response.text = fallback.text
-                response.raw_error = None
+        failed = response.raw_error or not response.text
+        if failed and self.config.fallback == "deterministic":
+            response.deterministic_fallback_used = True
+            response.warnings.append(
+                f"Fallback to deterministic: {response.raw_error or 'empty response'}"
+            )
+            fallback = self._deterministic_call(request)
+            response.text = fallback.text
+            response.raw_error = None
 
         trace = ModelCallTrace(
             route=request.route,

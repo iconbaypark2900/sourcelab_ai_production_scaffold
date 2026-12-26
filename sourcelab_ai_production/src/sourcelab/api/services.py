@@ -8,6 +8,8 @@ Instruction:
 
 from __future__ import annotations
 
+import contextlib
+import json
 import re
 from pathlib import Path
 
@@ -18,16 +20,16 @@ from sourcelab.api.errors import (
     not_found_error,
     validation_error,
 )
-from sourcelab.core.pipeline import run_demo_pipeline, run_lesson_create, run_answer_submit
+from sourcelab.core.pipeline import run_answer_submit, run_lesson_create
 from sourcelab.harness.runner import HarnessRunner
 from sourcelab.sources.registry import SourceRegistry
 from sourcelab.ui.run_loader import (
-    list_runs,
     get_latest_run,
-    load_run_artifact,
-    load_json_artifact,
+    list_runs,
     load_artifact_inventory,
+    load_json_artifact,
     load_learning_metrics,
+    load_run_artifact,
     summarize_run,
 )
 
@@ -70,7 +72,7 @@ def get_source(source_id: str) -> dict:
     try:
         registry = SourceRegistry.load_from_json(registry_path)
     except FileNotFoundError:
-        raise not_found_error("source", source_id)
+        raise not_found_error("source", source_id) from None
 
     source = registry.get(source_id)
     if source is None:
@@ -122,7 +124,7 @@ def approve_source(source_id: str) -> dict:
     try:
         registry = SourceRegistry.load_from_json(registry_path)
     except FileNotFoundError:
-        raise not_found_error("source", source_id)
+        raise not_found_error("source", source_id) from None
 
     success = registry.approve_source(source_id)
     if not success:
@@ -148,7 +150,7 @@ def reject_source(source_id: str, reason: str = "") -> dict:
     try:
         registry = SourceRegistry.load_from_json(registry_path)
     except FileNotFoundError:
-        raise not_found_error("source", source_id)
+        raise not_found_error("source", source_id) from None
 
     success = registry.reject_source(source_id, reason)
     if not success:
@@ -174,7 +176,7 @@ def archive_source(source_id: str) -> dict:
     try:
         registry = SourceRegistry.load_from_json(registry_path)
     except FileNotFoundError:
-        raise not_found_error("source", source_id)
+        raise not_found_error("source", source_id) from None
 
     success = registry.archive_source(source_id)
     if not success:
@@ -199,7 +201,6 @@ def ingest_source(
 ) -> dict:
     """Ingest a local source file and register it."""
     from sourcelab.sources.ingest_local import ingest_local_source
-    from sourcelab.sources.registry import normalize_source_id
 
     config = get_config()
     project_root = config.project_root
@@ -209,8 +210,12 @@ def ingest_source(
     if not filepath.is_absolute():
         filepath = project_root / filepath
 
+    # The API reads only files of its own project (OWASP A01:2025).
+    if not filepath.resolve().is_relative_to(project_root.resolve()):
+        raise validation_error("The source file must be inside the project folder")
+
     if not filepath.exists():
-        raise not_found_error("file", str(filepath))
+        raise not_found_error("file", path)
 
     if registry_path.exists():
         registry = SourceRegistry.load_from_json(registry_path)
@@ -260,7 +265,7 @@ def search_sources(query: str, top_k: int = 5, mode: str = "hybrid") -> dict:
         search = HybridSearch.from_registry(registry)
         results, diagnostics = search.search(query, top_k=top_k)
     except Exception as e:
-        raise internal_error("Search failed", str(e))
+        raise internal_error("Search failed", str(e)) from e
 
     return {
         "query": query,
@@ -291,7 +296,7 @@ def build_index() -> dict:
         chunk_count = len(search.pocket_index.chunks)
         source_count = len(registry.sources)
     except Exception as e:
-        raise internal_error("Index build failed", str(e))
+        raise internal_error("Index build failed", str(e)) from e
 
     return {
         "status": "ok",
@@ -439,7 +444,7 @@ def create_lesson(
             retrieval_mode=retrieval_mode,
         )
     except Exception as e:
-        raise internal_error("Lesson creation failed", str(e))
+        raise internal_error("Lesson creation failed", str(e)) from e
 
     run_id = result.get("run_id", "")
     harness_passed = result.get("harness_passed")
@@ -568,7 +573,7 @@ def get_run_artifact_content(run_id: str, artifact_name: str) -> dict:
     try:
         artifact_path.resolve().relative_to(run_dir.resolve())
     except ValueError:
-        raise bad_request_error("Invalid artifact path", artifact_name)
+        raise bad_request_error("Invalid artifact path", artifact_name) from None
 
     if not artifact_path.exists() or not artifact_path.is_file():
         return {
@@ -656,7 +661,7 @@ def get_harness_report(run_id: str | None = None) -> dict:
         runner = HarnessRunner()
         report = runner.validate_run(run_dir)
     except Exception as e:
-        raise internal_error("Harness validation failed", str(e))
+        raise internal_error("Harness validation failed", str(e)) from e
 
     return {
         "run_id": run_id,
@@ -739,7 +744,7 @@ def submit_answer(
             run_id=resolved_run_id,
         )
     except Exception as e:  # pragma: no cover - defensive
-        raise internal_error("Answer submission failed", str(e))
+        raise internal_error("Answer submission failed", str(e)) from e
 
     # run_answer_submit returns a structured {"error": ...} for runs that are
     # missing the artifacts required to score (e.g. retrieved_chunks.json).
@@ -812,27 +817,22 @@ def get_skill_profile(topic: str | None = None) -> dict:
             "last_practiced": profile.last_practiced,
         }
     except Exception as e:
-        raise internal_error("Failed to load skill profile", str(e))
+        raise internal_error("Failed to load skill profile", str(e)) from e
 
 
 def get_curriculum() -> dict:
     """Get full curriculum overview: profile + latest report + next task."""
-    config = get_config()
-    project_root = config.project_root
+    get_config()
 
     profile_data: dict = get_skill_profile()
 
     latest_report: dict | None = None
-    try:
+    with contextlib.suppress(Exception):
         latest_report = get_learning_report()
-    except Exception:
-        pass
 
     latest_next_task: dict | None = None
-    try:
+    with contextlib.suppress(Exception):
         latest_next_task = get_next_task()
-    except Exception:
-        pass
 
     return {
         "profile": profile_data,
@@ -1025,7 +1025,6 @@ def evals_latest_api(pack_name: str) -> dict:
     summary_path = evals_dir / "golden_eval_summary.json"
     summary = {}
     if summary_path.exists():
-        import json
         summary = json.loads(summary_path.read_text(encoding="utf-8"))
 
     md_path = evals_dir / "golden_eval_summary.md"
@@ -1096,9 +1095,7 @@ def evals_thresholds_api(pack_name: str) -> dict:
     summary: dict | None = None
     if summary_path.is_file():
         try:
-            import json as _json
-
-            summary = _json.loads(summary_path.read_text(encoding="utf-8"))
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             summary = None
 
@@ -1121,7 +1118,7 @@ def create_batch_runs(batch_name: str, items: list[dict]) -> dict:
     try:
         return create_batch(config.project_root, batch_name, items)
     except ValueError as exc:
-        raise validation_error(str(exc), str(exc))
+        raise validation_error(str(exc), str(exc)) from exc
 
 
 def list_all_batches() -> list[dict]:
@@ -1140,7 +1137,7 @@ def get_batch_detail(batch_id: str) -> dict:
     try:
         return get_batch(config.project_root, batch_id)
     except FileNotFoundError:
-        raise not_found_error("batch", batch_id)
+        raise not_found_error("batch", batch_id) from None
 
 
 def compare_batch(batch_id: str) -> dict:
@@ -1151,9 +1148,9 @@ def compare_batch(batch_id: str) -> dict:
     try:
         return compare_batch_runs(config.project_root, batch_id)
     except FileNotFoundError:
-        raise not_found_error("batch", batch_id)
+        raise not_found_error("batch", batch_id) from None
     except ValueError as exc:
-        raise validation_error(str(exc), str(exc))
+        raise validation_error(str(exc), str(exc)) from exc
 
 
 def get_batch_comparison_report(batch_id: str) -> dict:
@@ -1164,9 +1161,9 @@ def get_batch_comparison_report(batch_id: str) -> dict:
     try:
         return get_batch_report(config.project_root, batch_id)
     except FileNotFoundError:
-        raise not_found_error("batch", batch_id)
+        raise not_found_error("batch", batch_id) from None
     except ValueError as exc:
-        raise validation_error(str(exc), str(exc))
+        raise validation_error(str(exc), str(exc)) from exc
 
 
 def compare_run_ids(run_ids: list[str]) -> dict:
@@ -1192,7 +1189,7 @@ def compare_run_ids(run_ids: list[str]) -> dict:
     try:
         result = compare_runs(config.project_root, normalized)
     except FileNotFoundError as exc:
-        raise not_found_error("run", str(exc))
+        raise not_found_error("run", str(exc)) from exc
 
     return result.model_dump(mode="json")
 
@@ -1205,9 +1202,9 @@ def compare_batch_answers(batch_id: str) -> dict:
     try:
         result = _compare_batch_answers(config.project_root, batch_id)
     except FileNotFoundError:
-        raise not_found_error("batch", batch_id)
+        raise not_found_error("batch", batch_id) from None
     except ValueError as exc:
-        raise validation_error(str(exc), str(exc))
+        raise validation_error(str(exc), str(exc)) from exc
 
     payload = result.model_dump(mode="json")
     payload["batch_id"] = batch_id
@@ -1237,6 +1234,6 @@ def compare_run_answers(run_ids: list[str]) -> dict:
     try:
         result = _compare_run_answers(config.project_root, normalized)
     except FileNotFoundError as exc:
-        raise not_found_error("run", str(exc))
+        raise not_found_error("run", str(exc)) from exc
 
     return result.model_dump(mode="json")

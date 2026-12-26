@@ -51,7 +51,7 @@
     {
       "source_id": "nist_pqc_overview",
       "title": "Nist Pqc Overview",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/pqc_v1/sources/nist_pqc_overview.md",
+      "path": "data/source_packs/pqc_v1/sources/nist_pqc_overview.md",
       "url": null,
       "publisher": "NIST (local summary)",
       "source_type": "standard_summary",
@@ -67,7 +67,7 @@
     {
       "source_id": "nist_pqc_selected_algorithms",
       "title": "Nist Pqc Selected Algorithms",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/pqc_v1/sources/nist_pqc_selected_algorithms.md",
+      "path": "data/source_packs/pqc_v1/sources/nist_pqc_selected_algorithms.md",
       "url": null,
       "publisher": "NIST (local summary)",
       "source_type": "standard_summary",
@@ -83,7 +83,7 @@
     {
       "source_id": "crypto_inventory_migration",
       "title": "Crypto Inventory Migration",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/pqc_v1/sources/crypto_inventory_migration.md",
+      "path": "data/source_packs/pqc_v1/sources/crypto_inventory_migration.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "migration_guide",
@@ -99,7 +99,7 @@
     {
       "source_id": "hybrid_key_exchange_notes",
       "title": "Hybrid Key Exchange Notes",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/pqc_v1/sources/hybrid_key_exchange_notes.md",
+      "path": "data/source_packs/pqc_v1/sources/hybrid_key_exchange_notes.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -115,7 +115,7 @@
     {
       "source_id": "crypto_agility_notes",
       "title": "Crypto Agility Notes",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/pqc_v1/sources/crypto_agility_notes.md",
+      "path": "data/source_packs/pqc_v1/sources/crypto_agility_notes.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -131,7 +131,7 @@
     {
       "source_id": "oqs_implementation_notes",
       "title": "Oqs Implementation Notes",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/pqc_v1/sources/oqs_implementation_notes.md",
+      "path": "data/source_packs/pqc_v1/sources/oqs_implementation_notes.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "implementation_guide",
@@ -147,7 +147,7 @@
     {
       "source_id": "risk_myths_quantum_breaks_rsa_today",
       "title": "Risk Myths Quantum Breaks Rsa Today",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/pqc_v1/sources/risk_myths_quantum_breaks_rsa_today.md",
+      "path": "data/source_packs/pqc_v1/sources/risk_myths_quantum_breaks_rsa_today.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "risk_analysis",
@@ -163,7 +163,7 @@
     {
       "source_id": "ai_risk_taxonomy",
       "title": "Ai Risk Taxonomy",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/ai_safety_v1/sources/ai_risk_taxonomy.md",
+      "path": "data/source_packs/ai_safety_v1/sources/ai_risk_taxonomy.md",
       "url": null,
       "publisher": "SourceLab (local summary)",
       "source_type": "risk_framework",
@@ -179,7 +179,7 @@
     {
       "source_id": "evals_and_benchmarks",
       "title": "Evals And Benchmarks",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/ai_safety_v1/sources/evals_and_benchmarks.md",
+      "path": "data/source_packs/ai_safety_v1/sources/evals_and_benchmarks.md",
       "url": null,
       "publisher": "SourceLab (local summary)",
       "source_type": "technical_notes",
@@ -195,7 +195,7 @@
     {
       "source_id": "model_governance_notes",
       "title": "Model Governance Notes",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/ai_safety_v1/sources/model_governance_notes.md",
+      "path": "data/source_packs/ai_safety_v1/sources/model_governance_notes.md",
       "url": null,
       "publisher": "SourceLab (local summary)",
       "source_type": "governance_guide",
@@ -211,7 +211,7 @@
     {
       "source_id": "hallucination_and_grounding",
       "title": "Hallucination And Grounding",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/ai_safety_v1/sources/hallucination_and_grounding.md",
+      "path": "data/source_packs/ai_safety_v1/sources/hallucination_and_grounding.md",
       "url": null,
       "publisher": "SourceLab (local summary)",
       "source_type": "technical_notes",
@@ -227,7 +227,7 @@
     {
       "source_id": "red_team_testing_notes",
       "title": "Red Team Testing Notes",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/ai_safety_v1/sources/red_team_testing_notes.md",
+      "path": "data/source_packs/ai_safety_v1/sources/red_team_testing_notes.md",
       "url": null,
       "publisher": "SourceLab (local summary)",
       "source_type": "testing_guide",
@@ -243,7 +243,7 @@
     {
       "source_id": "agentic_engineering_liaison_architecture_001",
       "title": "Local-First Multi-Agent Engineering Architecture",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/agentic_engineering_v1/sources/agentic_engineering_liaison_architecture_001.md",
+      "path": "data/source_packs/agentic_engineering_v1/sources/agentic_engineering_liaison_architecture_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -259,7 +259,7 @@
     {
       "source_id": "agentic_engineering_quality_gates_002",
       "title": "Evidence-Based Quality Gates",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/agentic_engineering_v1/sources/agentic_engineering_quality_gates_002.md",
+      "path": "data/source_packs/agentic_engineering_v1/sources/agentic_engineering_quality_gates_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -275,7 +275,7 @@
     {
       "source_id": "local_ai_infra_routing_001",
       "title": "Local Model Routing Architecture",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/local_ai_infra_v1/sources/local_ai_infra_routing_001.md",
+      "path": "data/source_packs/local_ai_infra_v1/sources/local_ai_infra_routing_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -291,7 +291,7 @@
     {
       "source_id": "local_ai_infra_observability_002",
       "title": "Local AI Observability",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/local_ai_infra_v1/sources/local_ai_infra_observability_002.md",
+      "path": "data/source_packs/local_ai_infra_v1/sources/local_ai_infra_observability_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -307,7 +307,7 @@
     {
       "source_id": "rag_doc_intelligence_grounding_001",
       "title": "Source-Grounded Document Intelligence",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/rag_doc_intelligence_v1/sources/rag_doc_intelligence_grounding_001.md",
+      "path": "data/source_packs/rag_doc_intelligence_v1/sources/rag_doc_intelligence_grounding_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -323,7 +323,7 @@
     {
       "source_id": "rag_doc_intelligence_dedup_002",
       "title": "Document Deduplication and Review",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/rag_doc_intelligence_v1/sources/rag_doc_intelligence_dedup_002.md",
+      "path": "data/source_packs/rag_doc_intelligence_v1/sources/rag_doc_intelligence_dedup_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -339,7 +339,7 @@
     {
       "source_id": "example_source",
       "title": "Example Source",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/TEMPLATE/sources/example_source.md",
+      "path": "data/source_packs/TEMPLATE/sources/example_source.md",
       "url": null,
       "publisher": "SourceLab (template)",
       "source_type": "technical_notes",
@@ -355,7 +355,7 @@
     {
       "source_id": "biomedical_ai_evidence_graphs_001",
       "title": "Biomedical Evidence Graph Workflows",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/biomedical_ai_v1/sources/biomedical_ai_evidence_graphs_001.md",
+      "path": "data/source_packs/biomedical_ai_v1/sources/biomedical_ai_evidence_graphs_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -371,7 +371,7 @@
     {
       "source_id": "biomedical_ai_structure_prediction_002",
       "title": "Protein Structure and Downstream Biomedical Workflows",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/biomedical_ai_v1/sources/biomedical_ai_structure_prediction_002.md",
+      "path": "data/source_packs/biomedical_ai_v1/sources/biomedical_ai_structure_prediction_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -387,7 +387,7 @@
     {
       "source_id": "blockchain_provenance_ai_outputs_001",
       "title": "Provenance for AI Outputs",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/blockchain_provenance_v1/sources/blockchain_provenance_ai_outputs_001.md",
+      "path": "data/source_packs/blockchain_provenance_v1/sources/blockchain_provenance_ai_outputs_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -403,7 +403,7 @@
     {
       "source_id": "blockchain_provenance_identity_002",
       "title": "Identity and Verification Layers",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/blockchain_provenance_v1/sources/blockchain_provenance_identity_002.md",
+      "path": "data/source_packs/blockchain_provenance_v1/sources/blockchain_provenance_identity_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -419,7 +419,7 @@
     {
       "source_id": "career_learning_portfolio_001",
       "title": "Portfolio Evidence Workflow",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/career_learning_v1/sources/career_learning_portfolio_001.md",
+      "path": "data/source_packs/career_learning_v1/sources/career_learning_portfolio_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -435,7 +435,7 @@
     {
       "source_id": "career_learning_roadmap_002",
       "title": "Technical Learning Roadmap",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/career_learning_v1/sources/career_learning_roadmap_002.md",
+      "path": "data/source_packs/career_learning_v1/sources/career_learning_roadmap_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -451,7 +451,7 @@
     {
       "source_id": "emerging_tech_watchlist_evaluation_001",
       "title": "Emerging Technology Evaluation",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/emerging_tech_watchlist_v1/sources/emerging_tech_watchlist_evaluation_001.md",
+      "path": "data/source_packs/emerging_tech_watchlist_v1/sources/emerging_tech_watchlist_evaluation_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -467,7 +467,7 @@
     {
       "source_id": "emerging_tech_watchlist_defense_002",
       "title": "Defense and Space Technology Mapping",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/emerging_tech_watchlist_v1/sources/emerging_tech_watchlist_defense_002.md",
+      "path": "data/source_packs/emerging_tech_watchlist_v1/sources/emerging_tech_watchlist_defense_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -483,7 +483,7 @@
     {
       "source_id": "grantops_business_funding_map_001",
       "title": "Funding Strategy Map",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/grantops_business_v1/sources/grantops_business_funding_map_001.md",
+      "path": "data/source_packs/grantops_business_v1/sources/grantops_business_funding_map_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -499,7 +499,7 @@
     {
       "source_id": "grantops_business_demo_evidence_002",
       "title": "Demo Evidence for Funding and Interviews",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/grantops_business_v1/sources/grantops_business_demo_evidence_002.md",
+      "path": "data/source_packs/grantops_business_v1/sources/grantops_business_demo_evidence_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -515,7 +515,7 @@
     {
       "source_id": "logistics_earth_digital_twins_001",
       "title": "Warehouse Digital Twin Workflow",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/logistics_earth_v1/sources/logistics_earth_digital_twins_001.md",
+      "path": "data/source_packs/logistics_earth_v1/sources/logistics_earth_digital_twins_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -531,7 +531,7 @@
     {
       "source_id": "logistics_earth_satellite_002",
       "title": "Satellite-Informed Logistics",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/logistics_earth_v1/sources/logistics_earth_satellite_002.md",
+      "path": "data/source_packs/logistics_earth_v1/sources/logistics_earth_satellite_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -547,7 +547,7 @@
     {
       "source_id": "materials_ai_screening_001",
       "title": "Materials Discovery Screening Pipeline",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/materials_ai_v1/sources/materials_ai_screening_001.md",
+      "path": "data/source_packs/materials_ai_v1/sources/materials_ai_screening_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -563,7 +563,7 @@
     {
       "source_id": "materials_ai_quantum_methods_002",
       "title": "Quantum Methods for Materials Workflows",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/materials_ai_v1/sources/materials_ai_quantum_methods_002.md",
+      "path": "data/source_packs/materials_ai_v1/sources/materials_ai_quantum_methods_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -579,7 +579,7 @@
     {
       "source_id": "quantum_finance_portfolio_001",
       "title": "Hybrid Portfolio Optimization Workflow",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/quantum_finance_v1/sources/quantum_finance_portfolio_001.md",
+      "path": "data/source_packs/quantum_finance_v1/sources/quantum_finance_portfolio_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -595,7 +595,7 @@
     {
       "source_id": "quantum_finance_risk_002",
       "title": "Risk and Validation for Finance Models",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/quantum_finance_v1/sources/quantum_finance_risk_002.md",
+      "path": "data/source_packs/quantum_finance_v1/sources/quantum_finance_risk_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -611,7 +611,7 @@
     {
       "source_id": "trading_research_validation_001",
       "title": "Trading Strategy Validation Gates",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/trading_research_v1/sources/trading_research_validation_001.md",
+      "path": "data/source_packs/trading_research_v1/sources/trading_research_validation_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -627,7 +627,7 @@
     {
       "source_id": "trading_research_meta_labeling_002",
       "title": "Meta-Labeling and Outcome Verification",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/trading_research_v1/sources/trading_research_meta_labeling_002.md",
+      "path": "data/source_packs/trading_research_v1/sources/trading_research_meta_labeling_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -643,7 +643,7 @@
     {
       "source_id": "ml_safety_evaluation_001",
       "title": "ML Safety Evaluation and Red-Teaming",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/ml_safety_v1/sources/ml_safety_evaluation_001.md",
+      "path": "data/source_packs/ml_safety_v1/sources/ml_safety_evaluation_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -659,7 +659,7 @@
     {
       "source_id": "ml_safety_alignment_002",
       "title": "Alignment and Monitoring Guardrails",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/ml_safety_v1/sources/ml_safety_alignment_002.md",
+      "path": "data/source_packs/ml_safety_v1/sources/ml_safety_alignment_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",
@@ -675,7 +675,7 @@
     {
       "source_id": "cloud_security_posture_001",
       "title": "Cloud Security Posture Management Workflow",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/cloud_security_v1/sources/cloud_security_posture_001.md",
+      "path": "data/source_packs/cloud_security_v1/sources/cloud_security_posture_001.md",
       "url": null,
       "publisher": "SourceLab (local guidance)",
       "source_type": "technical_notes",
@@ -691,7 +691,7 @@
     {
       "source_id": "cloud_security_supply_chain_002",
       "title": "Supply Chain and Cloud-Native Runtime Defense",
-      "path": "/home/iconbaypark2900/sourcelab_ai_production_scaffold/sourcelab_ai_production/data/source_packs/cloud_security_v1/sources/cloud_security_supply_chain_002.md",
+      "path": "data/source_packs/cloud_security_v1/sources/cloud_security_supply_chain_002.md",
       "url": null,
       "publisher": "SourceLab (local analysis)",
       "source_type": "project_seed",

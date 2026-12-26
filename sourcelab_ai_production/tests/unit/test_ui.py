@@ -5,22 +5,21 @@ from pathlib import Path
 
 import pytest
 
+from sourcelab.ui.export import (
+    export_run,
+    generate_html_report,
+    generate_markdown_report,
+)
 from sourcelab.ui.run_loader import (
     RunSummary,
-    ArtifactRow,
-    list_runs,
     get_latest_run,
-    load_run_artifact,
+    list_runs,
     load_json_artifact,
     load_markdown_artifact,
+    load_run_artifact,
     summarize_run,
 )
-from sourcelab.ui.terminal import print_run_summary, print_run_list
-from sourcelab.ui.export import (
-    generate_markdown_report,
-    generate_html_report,
-    export_run,
-)
+from sourcelab.ui.terminal import print_run_list, print_run_summary
 
 
 def _create_run_dir(base: Path, run_id: str, **kwargs) -> Path:
@@ -317,7 +316,7 @@ def test_print_run_summary_capped_answer_shows_cap_details(capsys):
 
 
 def test_cmd_runs_latest_shows_correct_score(tmp_path, monkeypatch, capsys):
-    """sourcelab runs latest shows corrected score from answer_review."""
+    """Sourcelab runs latest shows corrected score from answer_review."""
     _create_run_dir(
         tmp_path,
         "run_latest",
@@ -327,8 +326,9 @@ def test_cmd_runs_latest_shows_correct_score(tmp_path, monkeypatch, capsys):
     )
     monkeypatch.chdir(tmp_path)
 
-    from sourcelab.cli import cmd_runs_latest
     from argparse import Namespace
+
+    from sourcelab.cli import cmd_runs_latest
 
     cmd_runs_latest(Namespace())
     captured = capsys.readouterr()

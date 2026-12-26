@@ -6,7 +6,11 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 from sourcelab.library.io import save_model, utc_now
-from sourcelab.library.schemas import LibraryBuildReport, SourceExpansionSuggestion, SourceExpansionSuggestions
+from sourcelab.library.schemas import (
+    LibraryBuildReport,
+    SourceExpansionSuggestion,
+    SourceExpansionSuggestions,
+)
 from sourcelab.research.expansion_execution import (
     SUPPORTED_COLLECTORS,
     build_library_expansion_execution,
@@ -14,7 +18,9 @@ from sourcelab.research.expansion_execution import (
 )
 from sourcelab.research.gap_closure import build_gap_closure_report, write_gap_closure_report
 from sourcelab.research.library_expansion_plan import build_library_expansion_plan
-from sourcelab.research.library_improvement import build_library_improvement_report, snapshot_library_metrics
+from sourcelab.research.library_improvement import (
+    build_library_improvement_report,
+)
 from sourcelab.research.planner import build_research_plan
 from sourcelab.research.schemas import (
     CollectorQueryPlan,
@@ -142,7 +148,7 @@ def test_execute_mode_invokes_mocked_collectors(tmp_path: Path):
     def mock_runner(project_root: Path, query: CollectorQueryPlan) -> LibraryBuildReport:
         return mock_report
 
-    runners = {name: mock_runner for name in SUPPORTED_COLLECTORS}
+    runners = dict.fromkeys(SUPPORTED_COLLECTORS, mock_runner)
     execution, improvement = write_library_expansion_execution(
         root,
         run_dir,

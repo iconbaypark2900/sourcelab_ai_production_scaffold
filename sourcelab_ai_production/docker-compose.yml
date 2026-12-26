@@ -2,7 +2,7 @@ services:
   sourcelab-api:
     build: .
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./artifacts:/app/artifacts
       - ./data:/app/data
@@ -16,7 +16,7 @@ services:
     profiles:
       - dashboard
     ports:
-      - "8501:8501"
+      - "127.0.0.1:8501:8501"
     volumes:
       - ./artifacts:/app/artifacts
       - ./data:/app/data

@@ -10,21 +10,19 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
 from sourcelab.api.schemas import (
-    SourcePackInfo,
-    SourcePackListResponse,
-    SourcePackValidationResponse,
-    SourcePackInstallRequest,
-    SourcePackInstallResponse,
-    SourcePackStatusResponse,
-    EvalsRunRequest,
-    EvalsRunResponse,
-    EvalsLatestResponse,
     EvalsHistoryEntry,
     EvalsHistoryResponse,
+    EvalsLatestResponse,
+    EvalsRunRequest,
+    EvalsRunResponse,
     GoldenEvalSummaryResponse,
+    SourcePackInfo,
+    SourcePackInstallRequest,
+    SourcePackInstallResponse,
+    SourcePackListResponse,
+    SourcePackStatusResponse,
+    SourcePackValidationResponse,
 )
 
 
@@ -236,8 +234,8 @@ class TestEvalsHistoryService:
     """Test the evals_history_api service function."""
 
     def test_returns_empty_history_for_unknown_pack(self, tmp_path: Path):
-        from sourcelab.api.services import evals_history_api
         from sourcelab.api.config import APIConfig
+        from sourcelab.api.services import evals_history_api
 
         # Override config to use a temp project root with no evals
         original = APIConfig.from_env
@@ -255,8 +253,8 @@ class TestEvalsHistoryService:
         assert result["run_count"] == 0
 
     def test_reads_snapshot_history_and_computes_delta(self, tmp_path: Path):
-        from sourcelab.api.services import evals_history_api
         from sourcelab.api.config import APIConfig
+        from sourcelab.api.services import evals_history_api
 
         # Create fake history directory with two snapshots
         history_dir = tmp_path / "artifacts" / "evals" / "ml_safety_v1" / "history"
@@ -304,8 +302,8 @@ class TestEvalsHistoryService:
         assert abs(result["pass_rate_delta"] - 0.1667) < 0.001
 
     def test_respects_limit(self, tmp_path: Path):
-        from sourcelab.api.services import evals_history_api
         from sourcelab.api.config import APIConfig
+        from sourcelab.api.services import evals_history_api
 
         history_dir = tmp_path / "artifacts" / "evals" / "ml_safety_v1" / "history"
         history_dir.mkdir(parents=True)
@@ -332,8 +330,8 @@ class TestEvalsHistoryService:
         assert result["history"][2]["overall_pass_rate"] == 0.8
 
     def test_skips_invalid_history_files(self, tmp_path: Path):
-        from sourcelab.api.services import evals_history_api
         from sourcelab.api.config import APIConfig
+        from sourcelab.api.services import evals_history_api
 
         history_dir = tmp_path / "artifacts" / "evals" / "ml_safety_v1" / "history"
         history_dir.mkdir(parents=True)
@@ -358,8 +356,8 @@ class TestEvalsHistoryService:
         assert result["history"][0]["overall_pass_rate"] == 0.5
 
     def test_single_snapshot_has_no_delta(self, tmp_path: Path):
-        from sourcelab.api.services import evals_history_api
         from sourcelab.api.config import APIConfig
+        from sourcelab.api.services import evals_history_api
 
         history_dir = tmp_path / "artifacts" / "evals" / "ml_safety_v1" / "history"
         history_dir.mkdir(parents=True)
@@ -385,8 +383,9 @@ class TestEvalHistoryRoute:
     """Test the /evals/history/{pack_name} HTTP route."""
 
     def test_history_route_registered(self):
-        from sourcelab.api.main import app
         from fastapi.routing import APIRoute
+
+        from sourcelab.api.main import app
 
         # The evals router is included with prefix "/evals", so the history
         # route inside the router is at "/history/{pack_name}". Walk through
@@ -406,6 +405,7 @@ class TestEvalHistoryRoute:
 
     def test_history_endpoint_via_test_client(self):
         from fastapi.testclient import TestClient
+
         from sourcelab.api.main import app
 
         client = TestClient(app)

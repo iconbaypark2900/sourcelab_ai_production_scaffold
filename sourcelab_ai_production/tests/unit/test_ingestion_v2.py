@@ -1,46 +1,42 @@
 """Tests for source ingestion v2: PDF, URL, approval, freshness, and quality."""
 
-from datetime import datetime, timezone, timedelta
-from pathlib import Path
-from unittest.mock import patch, MagicMock
+from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 import pytest
 
 from sourcelab.core.models import SourceRecord
-from sourcelab.sources.registry import SourceRegistry, normalize_source_id
-from sourcelab.sources.schemas import (
-    IngestionRequest,
-    IngestionResult,
-    IngestedFile,
-    URLIngestionRecord,
-    SourceApprovalRecord,
-    FreshnessCheckResult,
-    SourceQualityReport,
+from sourcelab.sources.freshness import (
+    check_all_sources_freshness,
+    check_source_freshness,
+    format_freshness_report,
 )
 from sourcelab.sources.ingest_local import (
+    SUPPORTED_EXTENSIONS,
     discover_local_files,
     extract_pdf_text,
     save_extracted_text,
-    SUPPORTED_EXTENSIONS,
 )
 from sourcelab.sources.ingest_url import (
     fetch_url_content,
+    ingest_url_source,
     parse_html_to_text,
     save_url_content,
-    ingest_url_source,
-)
-from sourcelab.sources.freshness import (
-    check_source_freshness,
-    check_all_sources_freshness,
-    format_freshness_report,
-    FRESH_THRESHOLD,
-    AGING_THRESHOLD,
 )
 from sourcelab.sources.quality import (
-    generate_quality_report,
     format_quality_report,
+    generate_quality_report,
 )
-
+from sourcelab.sources.registry import SourceRegistry
+from sourcelab.sources.schemas import (
+    FreshnessCheckResult,
+    IngestedFile,
+    IngestionRequest,
+    IngestionResult,
+    SourceApprovalRecord,
+    SourceQualityReport,
+    URLIngestionRecord,
+)
 
 # --- Schema tests ---
 

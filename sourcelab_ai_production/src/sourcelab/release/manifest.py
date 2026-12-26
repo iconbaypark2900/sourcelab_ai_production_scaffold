@@ -9,7 +9,6 @@ Instruction:
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 from sourcelab.release.schemas import ReleaseManifest
@@ -19,9 +18,9 @@ from sourcelab.version import RELEASE_LABEL, __version__
 def build_release_manifest(project_root: Path) -> ReleaseManifest:
     """Build the local v1 release manifest from current project state."""
     from sourcelab.doctor import get_optional_extras_status, run_doctor
+    from sourcelab.harness.release_gate import _find_latest_run
     from sourcelab.init_local import run_init_local
     from sourcelab.sources.source_pack import source_pack_status
-    from sourcelab.harness.release_gate import _find_latest_run
     from sourcelab.ui.run_loader import load_json_artifact
 
     manifest = ReleaseManifest(version=__version__, release_label=RELEASE_LABEL)
@@ -211,7 +210,7 @@ def write_release_manifest(manifest: ReleaseManifest, project_root: Path) -> tup
 def _generate_release_report(manifest: ReleaseManifest) -> str:
     """Generate a markdown release report."""
     lines = [
-        f"# SourceLab AI Local v1 Release Report",
+        "# SourceLab AI Local v1 Release Report",
         "",
         f"**Version:** {manifest.version}",
         f"**Release Label:** {manifest.release_label}",

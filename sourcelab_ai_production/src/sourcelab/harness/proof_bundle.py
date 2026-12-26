@@ -16,18 +16,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+from sourcelab.harness.artifact_inventory import (
+    REQUIRED_ARTIFACTS,
+    SCHEMA_MAP,
+    build_artifact_inventory,
+)
 from sourcelab.harness.schemas import (
     ArtifactRecord,
     ProofBundleManifest,
     RunManifest,
-)
-from sourcelab.harness.artifact_inventory import (
-    ARTIFACT_ORDER,
-    REQUIRED_ARTIFACTS,
-    SCHEMA_MAP,
-    ARTIFACT_TYPES,
-    get_artifact_record,
-    build_artifact_inventory,
 )
 
 

@@ -9,7 +9,11 @@ from pathlib import Path
 from sourcelab.learning.schemas import SkillProfileV2
 from sourcelab.learning.skill_profile import save_profile
 from sourcelab.sources.registry import SourceRegistry
-from sourcelab.sources.source_pack import install_source_pack, source_pack_status, validate_source_pack
+from sourcelab.sources.source_pack import (
+    install_source_pack,
+    source_pack_status,
+    validate_source_pack,
+)
 from sourcelab.version import RELEASE_LABEL, __version__, get_artifacts_dir
 
 

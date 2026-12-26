@@ -69,8 +69,8 @@ if APIRouter:
 
     @router.get("/health", response_model=ModelHealthResponse)
     def get_model_health_endpoint() -> ModelHealthResponse:
-        from sourcelab.models.config import get_model_config
         from sourcelab.models.backends import get_backend
+        from sourcelab.models.config import get_model_config
 
         config = get_model_config()
         backend = get_backend(

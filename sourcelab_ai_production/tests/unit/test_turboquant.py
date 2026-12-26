@@ -5,10 +5,10 @@ from __future__ import annotations
 import numpy as np
 
 from sourcelab.retrieval.compression import (
-    TurboQuantAdapter,
     ProductQuantizationAdapter,
-    get_compression_adapter,
+    TurboQuantAdapter,
     available_compression_adapters,
+    get_compression_adapter,
 )
 
 

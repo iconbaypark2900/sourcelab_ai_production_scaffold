@@ -1,0 +1,48 @@
+name: CI
+
+# GitHub reads workflows only from the root of a repository. This one was in
+# sourcelab_ai_production/.github, where it never ran.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# The token every job gets can read the repository and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sourcelab_ai_production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,api,ingest,qdrant]"
+      - run: ruff check .
+      # Before anything creates artifacts/: the tests must pass on a fresh clone.
+      - run: pytest -q
+      - run: sourcelab init-local
+      - run: sourcelab local-demo
+      - run: sourcelab verify-release --strict
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sourcelab_ai_production/apps/web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

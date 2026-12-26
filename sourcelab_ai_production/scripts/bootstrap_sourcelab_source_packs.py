@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-bootstrap_sourcelab_source_packs.py
+"""bootstrap_sourcelab_source_packs.py.
 
 Create SourceLab source-pack scaffolds from the user's recurring topic backlog.
 
@@ -36,15 +35,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import subprocess
 import sys
-import textwrap
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-
 
 PROJECT_MARKERS = [
     "pyproject.toml",

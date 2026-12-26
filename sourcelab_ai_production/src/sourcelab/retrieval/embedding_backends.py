@@ -19,7 +19,6 @@ import numpy as np
 
 from sourcelab.retrieval.schemas import EmbeddingBackendInfo
 
-
 TOKEN_RE = re.compile(r"[a-zA-Z0-9_\-]+")
 
 
@@ -121,7 +120,7 @@ class SentenceTransformersBackend(BaseEmbeddingBackend):
         except ImportError:
             raise ImportError(
                 "Install retrieval extras: pip install -e '.[retrieval]'"
-            )
+            ) from None
 
     @property
     def name(self) -> str:

@@ -9,8 +9,6 @@ Instruction:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-
 from sourcelab.learning.schemas import (
     AnswerReviewV2,
     MasteryUpdate,

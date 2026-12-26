@@ -6,6 +6,7 @@ import pytest
 
 try:
     from fastapi.testclient import TestClient
+
     from sourcelab.api.main import app
     HAS_FASTAPI = True
 except ImportError:
@@ -99,7 +100,7 @@ def test_batch_not_found(client):
 
 
 def test_runs_compare(client):
-    latest = client.get("/runs/latest").json()
+    client.get("/runs/latest").json()
     runs = client.get("/runs/").json()["runs"]
     if len(runs) < 2:
         pytest.skip("Need at least two runs")

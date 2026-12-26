@@ -6,8 +6,15 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 from sourcelab.library.io import save_model, utc_now
-from sourcelab.library.schemas import LibraryBuildReport, SourceExpansionSuggestion, SourceExpansionSuggestions
-from sourcelab.research.expansion_execution import SUPPORTED_COLLECTORS, write_library_expansion_execution
+from sourcelab.library.schemas import (
+    LibraryBuildReport,
+    SourceExpansionSuggestion,
+    SourceExpansionSuggestions,
+)
+from sourcelab.research.expansion_execution import (
+    SUPPORTED_COLLECTORS,
+    write_library_expansion_execution,
+)
 from sourcelab.research.gap_closure import build_gap_closure_report
 from sourcelab.research.gap_closure_orchestration import (
     build_followup_lesson_command,
@@ -123,7 +130,7 @@ def test_execute_mode_invokes_mocked_collectors(tmp_path: Path):
     def mock_runner(project_root: Path, query: CollectorQueryPlan) -> LibraryBuildReport:
         return mock_report
 
-    runners = {name: mock_runner for name in SUPPORTED_COLLECTORS}
+    runners = dict.fromkeys(SUPPORTED_COLLECTORS, mock_runner)
     report = run_gap_closure_orchestration(root, run_dir, mode="execute", runners=runners)
 
     assert report.mode == "execute"

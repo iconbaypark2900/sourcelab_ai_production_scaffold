@@ -801,7 +801,7 @@ def validate_model_call_trace(path: Path) -> HarnessCheck:
 
 def validate_all_schemas(run_dir: Path) -> list[HarnessCheck]:
     """Run all schema validators on a run directory.
-    
+
     Note: proof_bundle_manifest.json is NOT validated here because it is written
     AFTER the harness validation (it records the state of all other artifacts).
     """

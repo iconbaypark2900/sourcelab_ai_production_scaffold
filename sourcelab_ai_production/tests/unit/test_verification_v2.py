@@ -10,8 +10,6 @@ Instruction:
 import json
 from pathlib import Path
 
-import pytest
-
 from sourcelab.core.models import ClaimRecord, SearchResult
 from sourcelab.generation.lesson_generator import SourceGroundedLessonGenerator
 from sourcelab.generation.schemas import (
@@ -19,16 +17,49 @@ from sourcelab.generation.schemas import (
     GeneratedLesson,
     GeneratedLessonPackage,
     GeneratedScenario,
-    ClaimCandidate,
-    GenerationTrace,
 )
+from sourcelab.harness.runner import HarnessRunner
 from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.registry import SourceRegistry
+from sourcelab.verification.citation_checker import (
+    check_citation_resolution,
+    citation_resolution_rate,
+    compute_citation_resolution,
+)
+from sourcelab.verification.claim_extractor import (
+    extract_all_atomic_claims,
+    extract_atomic_claims_from_answer_key,
+    extract_atomic_claims_from_lesson,
+    extract_atomic_claims_from_scenario,
+    extract_claims,
+)
+from sourcelab.verification.claim_verifier import ClaimVerifier
+from sourcelab.verification.conflict_detector import (
+    detect_all_conflicts,
+    detect_must_must_not_conflicts,
+    detect_rsa_contradictions,
+)
+from sourcelab.verification.evidence_matcher import (
+    get_best_match,
+    match_all_claims,
+    match_claim_to_chunks,
+)
+from sourcelab.verification.grounding_report import (
+    generate_grounding_report_markdown,
+    generate_verification_report,
+    write_grounding_report,
+)
+from sourcelab.verification.human_review import (
+    build_human_review_queue,
+    build_review_items_from_conflicts,
+    build_review_items_from_verification,
+    write_review_queue,
+)
 from sourcelab.verification.schemas import (
     AtomicClaim,
+    CitationResolutionResult,
     ClaimType,
     ClaimVerificationResult,
-    CitationResolutionResult,
     ConflictRecord,
     EvidenceMatch,
     HumanReviewItem,
@@ -36,46 +67,7 @@ from sourcelab.verification.schemas import (
     SupportStatus,
     TrustTier,
     VerificationReport,
-    VerificationSummary,
 )
-from sourcelab.verification.claim_extractor import (
-    extract_atomic_claims_from_lesson,
-    extract_atomic_claims_from_answer_key,
-    extract_atomic_claims_from_scenario,
-    extract_all_atomic_claims,
-    extract_claims,
-)
-from sourcelab.verification.evidence_matcher import (
-    match_claim_to_chunks,
-    match_all_claims,
-    get_best_match,
-)
-from sourcelab.verification.claim_verifier import ClaimVerifier
-from sourcelab.verification.citation_checker import (
-    citation_resolution_rate,
-    compute_citation_resolution,
-    compute_citation_resolution_from_records,
-    check_citation_resolution,
-)
-from sourcelab.verification.conflict_detector import (
-    detect_must_must_not_conflicts,
-    detect_safe_unsafe_conflicts,
-    detect_rsa_contradictions,
-    detect_all_conflicts,
-)
-from sourcelab.verification.human_review import (
-    build_review_items_from_verification,
-    build_review_items_from_conflicts,
-    build_human_review_queue,
-    write_review_queue,
-)
-from sourcelab.verification.grounding_report import (
-    generate_verification_report,
-    generate_grounding_report_markdown,
-    generate_grounding_report_from_records,
-    write_grounding_report,
-)
-from sourcelab.harness.runner import HarnessRunner
 
 
 def _get_search_results(topic: str = "post quantum cryptography migration") -> list[SearchResult]:

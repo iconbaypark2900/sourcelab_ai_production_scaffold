@@ -7,12 +7,13 @@ Instruction:
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Path as PathParam, Query
+from fastapi import APIRouter, Query
+from fastapi import Path as PathParam
 
 from sourcelab.api.schemas import (
+    AnswerCompareResponse,
     ArtifactListResponse,
     ArtifactRowResponse,
-    AnswerCompareResponse,
     HarnessReportResponse,
     ProofBundleResponse,
     RunArtifactContentResponse,
@@ -21,14 +22,14 @@ from sourcelab.api.schemas import (
     RunSummaryResponse,
 )
 from sourcelab.api.services import (
-    compare_run_ids,
     compare_run_answers,
+    compare_run_ids,
     get_harness_report,
+    get_latest_run_summary,
     get_proof_bundle,
     get_run_artifact_content,
     get_run_artifacts,
     get_run_summary,
-    get_latest_run_summary,
     list_all_runs,
 )
 

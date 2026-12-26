@@ -137,16 +137,17 @@ def run_lesson_gold_eval(
                 for claim_record in claim_map:
                     claim_text = claim_record.get("claim", "").lower()
                     for forbidden in forbidden_claims:
-                        if forbidden.lower() in claim_text:
-                            if claim_record.get("support_status") == "supported":
-                                failures.append(GoldenEvalFailure(
-                                    case_index=idx,
-                                    case_description=description,
-                                    expected=f"Forbidden claim not supported: {forbidden}",
-                                    actual=f"Forbidden claim marked as supported",
-                                    details=f"Claim: {claim_text[:100]}",
-                                ))
-                                continue
+                        if (
+                            forbidden.lower() in claim_text
+                            and claim_record.get("support_status") == "supported"
+                        ):
+                            failures.append(GoldenEvalFailure(
+                                case_index=idx,
+                                case_description=description,
+                                expected=f"Forbidden claim not supported: {forbidden}",
+                                actual="Forbidden claim marked as supported",
+                                details=f"Claim: {claim_text[:100]}",
+                            ))
 
             passed += 1
 

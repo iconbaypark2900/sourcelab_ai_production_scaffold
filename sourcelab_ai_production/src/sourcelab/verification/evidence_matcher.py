@@ -19,7 +19,6 @@ from sourcelab.verification.schemas import (
     TrustTier,
 )
 
-
 # Trust tier weights for scoring
 TRUST_TIER_WEIGHTS: dict[TrustTier, float] = {
     TrustTier.A: 1.0,

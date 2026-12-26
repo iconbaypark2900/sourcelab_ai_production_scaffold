@@ -13,7 +13,6 @@ from __future__ import annotations
 import json
 import re
 import uuid
-from datetime import datetime, timezone
 from typing import Any
 
 from sourcelab.core.models import AnswerReview, LessonTask, SearchResult
@@ -25,7 +24,6 @@ from sourcelab.learning.schemas import (
 )
 from sourcelab.models.prompts import PromptTemplates
 from sourcelab.models.schemas import ModelRequest, ModelResponse
-
 
 WORD_RE = re.compile(r"[a-zA-Z0-9_\-]+")
 
@@ -271,8 +269,8 @@ class AnswerScorer:
                 b = self._llm_judge_blend
                 for name in LLM_JUDGE_CRITERIA:
                     h = heuristic_scores.get(name, 0.5)
-                    l = llm_scores.get(name, h)
-                    heuristic_scores[name] = round(b * l + (1.0 - b) * h, 4)
+                    judged = llm_scores.get(name, h)
+                    heuristic_scores[name] = round(b * judged + (1.0 - b) * h, 4)
 
                 raw_blended = (
                     b * sum(llm_scores.get(n, 0.5) for n in LLM_JUDGE_CRITERIA)

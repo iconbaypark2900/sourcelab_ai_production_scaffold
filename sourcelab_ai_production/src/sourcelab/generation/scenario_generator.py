@@ -88,7 +88,7 @@ class ScenarioGenerator:
         """Generate multiple scenario variants for a topic."""
         formats = list(TASK_FORMATS.keys())
         variants = []
-        for i, fmt in enumerate(formats[:count]):
+        for _i, fmt in enumerate(formats[:count]):
             variants.append(
                 self.generate(
                     topic=topic,

@@ -1,17 +1,12 @@
 """Tests for LLM judge integration in the answer scorer."""
 
-import json
-from pathlib import Path
 
-import pytest
 
 from sourcelab.core.models import SearchResult
-from sourcelab.generation.schemas import GeneratedRubric, RubricCriterion
 from sourcelab.generation.model_router import ModelRouter
-from sourcelab.learning.answer_scorer import AnswerScorer, LLM_JUDGE_CRITERIA
-from sourcelab.models.config import get_model_config
+from sourcelab.generation.schemas import GeneratedRubric, RubricCriterion
+from sourcelab.learning.answer_scorer import LLM_JUDGE_CRITERIA, AnswerScorer
 from sourcelab.models.schemas import ModelRouterConfig
-
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -276,7 +271,7 @@ def test_llm_judge_blends_correctly():
 
     # The LLM judge output contains the raw LLM scores in criterion_scores[0].llm_score
     # The blended score in criterion_scores[0].score should be between the LLM and heuristic
-    for cs_blended, cs_heuristic in zip(blended_review.criterion_scores, heuristic_review.criterion_scores):
+    for cs_blended, cs_heuristic in zip(blended_review.criterion_scores, heuristic_review.criterion_scores, strict=True):
         if cs_blended.llm_score is not None:
             # The blended score should be between the LLM score and the heuristic score
             # (or equal to one of them if blend is 0 or 1)

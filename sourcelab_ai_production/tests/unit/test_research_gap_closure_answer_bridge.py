@@ -145,7 +145,7 @@ def test_answer_text_execute_submits_and_updates_report(tmp_path: Path):
 
 def test_answer_file_loads_content(tmp_path: Path):
     root = tmp_path / "proj"
-    run_dir = _seed_run(root, "run1", "topic", "pack_v1")
+    _seed_run(root, "run1", "topic", "pack_v1")
     answer_path = tmp_path / "answer.md"
     answer_path.write_text("Answer from file.", encoding="utf-8")
 

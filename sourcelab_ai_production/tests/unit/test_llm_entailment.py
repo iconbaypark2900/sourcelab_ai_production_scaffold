@@ -12,13 +12,10 @@ Tests cover:
 from __future__ import annotations
 
 import json
-import os
 
 from sourcelab.generation.model_router import ModelRouter
-from sourcelab.models.backends import DeterministicBackend
 from sourcelab.models.schemas import ModelRequest, ModelResponse, ModelRouterConfig
 from sourcelab.verification.claim_verifier import ClaimVerifier
-from sourcelab.verification.evidence_matcher import match_claim_to_chunks
 from sourcelab.verification.llm_entailment import LLMEntailmentScorer
 from sourcelab.verification.schemas import (
     AtomicClaim,

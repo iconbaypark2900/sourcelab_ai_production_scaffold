@@ -16,7 +16,6 @@ except ImportError:
 
 from sourcelab.cli import build_parser, cmd_api_routes
 
-
 pytestmark = pytest.mark.skipif(
     not HAS_FASTAPI,
     reason="FastAPI not installed. Install with: pip install -e '.[api]'",

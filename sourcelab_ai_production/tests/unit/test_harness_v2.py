@@ -14,45 +14,40 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
+from sourcelab.harness.artifact_inventory import (
+    ARTIFACT_ORDER,
+    ARTIFACT_TYPES,
+    FULL_DEMO_ARTIFACTS,
+    OPTIONAL_ARTIFACTS,
+    REQUIRED_ARTIFACTS,
+    SCHEMA_MAP,
+    build_artifact_inventory,
+    get_artifact_record,
+)
+from sourcelab.harness.proof_bundle import ProofBundle
+from sourcelab.harness.release_gate import verify_release
+from sourcelab.harness.runner import HarnessRunner
+from sourcelab.harness.schema_validators import (
+    validate_all_schemas,
+    validate_answer_key,
+    validate_answer_review,
+    validate_citation_resolution,
+    validate_generated_lesson_package,
+    validate_generation_trace,
+    validate_human_review_queue,
+    validate_next_task_decision,
+    validate_proof_summary,
+    validate_rubric,
+    validate_run_manifest,
+    validate_verification_report,
+)
 from sourcelab.harness.schemas import (
     ArtifactRecord,
     HarnessCheck,
-    HarnessReport,
     ProofBundleManifest,
-    ReleaseGateReport,
     RunManifest,
     RunStatus,
 )
-from sourcelab.harness.artifact_inventory import (
-    ARTIFACT_ORDER,
-    REQUIRED_ARTIFACTS,
-    OPTIONAL_ARTIFACTS,
-    FULL_DEMO_ARTIFACTS,
-    SCHEMA_MAP,
-    ARTIFACT_TYPES,
-    get_artifact_record,
-    build_artifact_inventory,
-)
-from sourcelab.harness.schema_validators import (
-    validate_generated_lesson_package,
-    validate_rubric,
-    validate_answer_key,
-    validate_generation_trace,
-    validate_verification_report,
-    validate_citation_resolution,
-    validate_human_review_queue,
-    validate_answer_review,
-    validate_next_task_decision,
-    validate_run_manifest,
-    validate_proof_summary,
-    validate_all_schemas,
-)
-from sourcelab.harness.proof_bundle import ProofBundle
-from sourcelab.harness.runner import HarnessRunner
-from sourcelab.harness.release_gate import verify_release
-
 
 # ===== Schema Tests =====
 

@@ -3,8 +3,8 @@ from pathlib import Path
 from sourcelab.generation.lesson_generator import SourceGroundedLessonGenerator
 from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.registry import SourceRegistry
-from sourcelab.verification.claim_verifier import ClaimVerifier
 from sourcelab.verification.citation_checker import citation_resolution_rate
+from sourcelab.verification.claim_verifier import ClaimVerifier
 
 
 def test_lesson_claims_are_supported():

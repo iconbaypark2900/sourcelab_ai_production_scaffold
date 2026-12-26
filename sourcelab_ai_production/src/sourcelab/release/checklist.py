@@ -192,7 +192,7 @@ def _check_retrieval_eval(project_root: Path, thresholds: ReleaseThresholds) -> 
         if not summary_path.exists():
             continue
         try:
-            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            json.loads(summary_path.read_text(encoding="utf-8"))
             # Check if retrieval eval data exists in the pack
             reports_dir = pack_dir
             retrieval_report = reports_dir / "retrieval_gold_report.json"
@@ -232,7 +232,6 @@ def _check_golden_evals(project_root: Path, thresholds: ReleaseThresholds) -> di
     explicit per-pack threshold.
     """
     from sourcelab.evals.thresholds import (
-        DEFAULT_THRESHOLDS,
         evaluate_against_thresholds,
         load_pack_thresholds,
     )

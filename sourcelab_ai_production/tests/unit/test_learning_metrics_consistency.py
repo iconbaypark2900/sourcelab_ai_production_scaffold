@@ -16,7 +16,6 @@ from sourcelab.learning.source_grounding import check_source_grounding
 from sourcelab.retrieval.index import PocketIndex
 from sourcelab.sources.source_pack import install_source_pack
 
-
 TOPIC = "post-quantum cryptography migration"
 
 

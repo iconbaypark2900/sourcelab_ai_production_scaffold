@@ -1,8 +1,8 @@
 # SourceLab AI — Production Scaffold
 
 **A source-grounded adaptive technical lab generator.** It turns trusted sources into
-technical lessons, verifies that every claim is actually supported by those sources,
-scores learner answers against a visible rubric, and adapts what comes next.
+technical lessons, checks each claim for word overlap with those sources, scores learner
+answers against a visible rubric, and adapts what comes next.
 
 The project is deliberately modest about what it guarantees:
 
@@ -14,6 +14,25 @@ The project is deliberately modest about what it guarantees:
 That framing is the point. The engineering effort goes into making the system's
 claims *falsifiable*: grounding verification, golden evaluations, strict release
 gates, SBOMs and build attestation.
+
+## Known limit: what "supported" means here
+
+The verifier marks a claim as supported when enough of its **words** appear in an
+approved source. It does not understand the sentence. A false claim about the right
+topic therefore passes:
+
+| Golden claims, 26 December 2026 | Marked "supported" |
+|---|---|
+| 70 claims the sources support | 70 |
+| 24 claims that are false or extreme | **22** |
+
+"Hallucinations never happen when using retrieval" is one of the 22. The golden claim
+eval does not show this, because it checks a list of known phrases and not the verifier.
+[`tests/unit/test_claim_verifier_gold.py`](sourcelab_ai_production/tests/unit/test_claim_verifier_gold.py)
+runs the verifier itself and records the limit as an expected failure, so the day it is
+fixed the test will say so.
+
+Until then, read a citation as "this source is about the same thing", not as proof.
 
 ## Where things are
 
@@ -48,6 +67,11 @@ sourcelab verify-release --strict     # release gate
 sourcelab release sbom                # dependency inventory
 sourcelab release attest              # build attestation
 ```
+
+## Standards
+
+[docs/STANDARDS.md](docs/STANDARDS.md) lists the published standards the code follows,
+and what is not enforced yet. [CONTRIBUTING.md](CONTRIBUTING.md) has the commands to run.
 
 ## License
 

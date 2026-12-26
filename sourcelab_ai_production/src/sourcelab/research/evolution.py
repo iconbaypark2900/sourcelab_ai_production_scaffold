@@ -6,7 +6,6 @@ from pathlib import Path
 
 from sourcelab.harness.proof_bundle import ProofBundle
 from sourcelab.library.io import load_model, utc_now
-from sourcelab.research.slugs import topic_slug
 from sourcelab.research.schemas import (
     EvolutionChange,
     EvolutionVerdict,
@@ -16,6 +15,7 @@ from sourcelab.research.schemas import (
     ResearchPlan,
     SourceCoverageReport,
 )
+from sourcelab.research.slugs import topic_slug
 from sourcelab.research.topic_profile import load_topic_profile
 from sourcelab.ui.run_loader import list_runs, load_json_artifact
 
